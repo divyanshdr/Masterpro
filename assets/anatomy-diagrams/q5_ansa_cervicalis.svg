@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Cervical nerve loop anatomy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- SCM outline -->
+    <path d="M 150 60 C 175 170, 210 290, 240 420 L 295 420 C 265 290, 225 160, 200 60 Z" fill="#E8C4B8" fill-opacity="0.45" stroke="#B56E61" stroke-width="2"/>
+    <!-- Mandible & Hyoid -->
+    <path d="M 270 70 Q 380 110, 490 95 L 490 125 Q 370 140, 260 95 Z" fill="#EFE7D6" stroke="#8B7E6A" stroke-width="2"/>
+    <path d="M 355 155 Q 410 162, 465 155" fill="none" stroke="#8B7E6A" stroke-width="8" stroke-linecap="round"/>
+    <!-- Infrahyoid muscles -->
+    <path d="M 390 165 L 365 410 L 405 410 L 425 165 Z" fill="#D97B6C" fill-opacity="0.8" stroke="#9B4034" stroke-width="1.5"/>
+    <path d="M 435 165 L 445 410 L 480 410 L 465 165 Z" fill="#C9695B" fill-opacity="0.8" stroke="#9B4034" stroke-width="1.5"/>
+    <path d="M 365 165 Q 320 260, 275 375 L 305 385 Q 350 270, 390 165 Z" fill="#E08B7C" fill-opacity="0.8" stroke="#9B4034" stroke-width="1.5"/>
+    <!-- Carotid / IJV shadow -->
+    <path d="M 290 70 L 300 425" stroke="#3B82F6" stroke-width="16" stroke-opacity="0.35" stroke-linecap="round"/>
+    <path d="M 312 70 L 320 425" stroke="#EF4444" stroke-width="12" stroke-opacity="0.35" stroke-linecap="round"/>
+    <!-- C1-C3 roots and highlighted Ansa loop -->
+    <path d="M 190 95 Q 250 98, 320 125" fill="none" stroke="#CA8A04" stroke-width="4"/>
+    <path d="M 255 110 Q 275 215, 295 270 Q 318 320, 342 260 Q 345 190, 295 140" fill="none" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 185 155 Q 235 170, 280 205" fill="none" stroke="#F59E0B" stroke-width="5"/>
+    <path d="M 185 205 Q 240 220, 286 245" fill="none" stroke="#F59E0B" stroke-width="5"/>
+    <!-- Branches to infrahyoid bellies -->
+    <path d="M 315 292 L 380 285" fill="none" stroke="#F59E0B" stroke-width="3.5"/>
+    <path d="M 326 285 L 452 295" fill="none" stroke="#F59E0B" stroke-width="3.5"/>
+    <path d="M 298 275 L 322 308" fill="none" stroke="#F59E0B" stroke-width="3.5"/>
+    <!-- Pointer arrow -->
+    <line x1="210" y1="320" x2="292" y2="282" stroke="#DC2626" stroke-width="4" marker-end="url(#arrow)"/>
+  
+</svg>

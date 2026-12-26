@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1E40AF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FMGEMaster" />
+    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+    <link rel="shortcut icon" href="pwa-192x192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="pwa-192x192.png?v=2" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>FMGE Master Prep — High-Yield Medical MCQ Atlas</title>
+    <meta name="description" content="High-yield FMGE medical MCQ atlas with automatic offline sync, option elimination, mistake recall memory, priority test builder, and illustrated clinical banks." />
+    <meta property="og:title" content="FMGE Master Prep — High-Yield Medical MCQ Atlas" />
+    <meta property="og:description" content="High-yield FMGE medical MCQ atlas with automatic offline sync, option elimination, mistake recall memory, priority test builder, and illustrated clinical banks." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#EEF3FC] text-stone-900 dark:bg-[#0B0F17] dark:text-stone-100 antialiased selection:bg-blue-600/20 selection:text-blue-950 dark:selection:text-blue-200">
+    <div id="root"></div>
+    <script id="app-boot">
+      (function () {
+        var h = window.location.hostname;
+        var hasViteClient = Boolean(
+          document.querySelector('script[src="/@vite/client"]'),
+        );
+        var isDev =
+          hasViteClient ||
+          h === 'localhost' ||
+          h === '127.0.0.1' ||
+          window.location.port === '3000' ||
+          h.indexOf('ais-dev') !== -1;
+
+        function showBootFallback(detail) {
+          var root = document.getElementById('root');
+          if (!root || root.childNodes.length > 0) return;
+          var wrap = document.createElement('div');
+          wrap.style.cssText =
+            'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Plus Jakarta Sans,system-ui,sans-serif;background:#EEF3FC;color:#0F172A;';
+          var card = document.createElement('div');
+          card.style.cssText =
+            'max-width:440px;width:100%;background:#FFFFFF;border:1px solid #DBE4F3;border-radius:16px;padding:24px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,0.08);';
+          var title = document.createElement('h1');
+          title.textContent = 'FMGE Master Prep';
+          title.style.cssText = 'margin:0 0 8px;font-size:18px;font-weight:700;';
+          var msg = document.createElement('p');
+          msg.textContent =
+            detail ||
+            'The app failed to finish loading or your browser loaded a cached version. Tap below to clear cache and reload.';
+          msg.style.cssText =
+            'margin:0 0 18px;font-size:13px;line-height:1.5;color:#475569;word-break:break-word;';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Clear Cache & Reload';
+          btn.style.cssText =
+            'border:0;border-radius:10px;padding:11px 18px;font-size:13px;font-weight:600;background:#1E40AF;color:#FFFFFF;cursor:pointer;';
+          btn.onclick = function () {
+            var reset = [];
+            try {
+              sessionStorage.removeItem('fmge_chunk_reload_attempted');
+              sessionStorage.removeItem('fmge_sw_reload_attempted');
+            } catch (e) {}
+            if ('serviceWorker' in navigator) {
+              reset.push(
+                navigator.serviceWorker
+                  .getRegistrations()
+                  .then(function (regs) {
+                    return Promise.all(
+                      regs.map(function (r) {
+                        return r.unregister();
+                      }),
+                    );
+                  })
+                  .catch(function () {}),
+              );
+            }
+            if ('caches' in window) {
+              reset.push(
+                caches
+                  .keys()
+                  .then(function (keys) {
+                    return Promise.all(
+                      keys.map(function (k) {
+                        return caches.delete(k);
+                      }),
+                    );
+                  })
+                  .catch(function () {}),
+              );
+            }
+            Promise.all(reset).finally(function () {
+              window.location.reload();
+            });
+          };
+          card.appendChild(title);
+          card.appendChild(msg);
+          card.appendChild(btn);
+          wrap.appendChild(card);
+          root.appendChild(wrap);
+        }
+
+        window.addEventListener('error', function (ev) {
+          var root = document.getElementById('root');
+          if (root && root.childNodes.length > 0) return;
+          var target = ev && ev.target;
+          if (
+            target &&
+            target !== window &&
+            target.tagName &&
+            target.tagName !== 'SCRIPT'
+          ) {
+            return;
+          }
+          var errMsg =
+            (ev && ev.message) ||
+            (ev && ev.error && ev.error.message) ||
+            'Unexpected startup error while loading scripts.';
+          showBootFallback(errMsg);
+        });
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var root = document.getElementById('root');
+          if (root && root.childNodes.length > 0) return;
+          var reason = ev && ev.reason;
+          var errMsg =
+            reason instanceof Error
+              ? reason.message
+              : typeof reason === 'string'
+                ? reason
+                : 'Unexpected startup promise rejection.';
+          showBootFallback(errMsg);
+        });
+
+        if (isDev) {
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker
+              .getRegistrations()
+              .then(function (regs) {
+                if (!regs || regs.length === 0) return;
+                return Promise.all(
+                  regs.map(function (reg) {
+                    return reg.unregister();
+                  }),
+                ).then(function () {
+                  if (!navigator.serviceWorker.controller) return;
+                  try {
+                    if (sessionStorage.getItem('fmge_sw_reload_attempted') === '1') return;
+                    sessionStorage.setItem('fmge_sw_reload_attempted', '1');
+                  } catch (e) {}
+                  window.location.reload();
+                });
+              })
+              .catch(function () {});
+          }
+          var devScript = document.createElement('script');
+          devScript.type = 'module';
+          devScript.src = '/src/main.tsx';
+          devScript.onerror = function () {
+            showBootFallback('Unable to load the app module (/src/main.tsx).');
+          };
+          document.body.appendChild(devScript);
+          return;
+        }
+
+        function mountBundle(ver) {
+          var q = ver ? '?v=' + encodeURIComponent(ver) : '';
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = './assets/main.css' + q;
+          document.head.appendChild(css);
+
+          var prodScript = document.createElement('script');
+          prodScript.type = 'module';
+          prodScript.src = './assets/main.js' + q;
+          prodScript.onerror = function () {
+            showBootFallback();
+          };
+          document.body.appendChild(prodScript);
+        }
+
+        fetch('./build-version.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            return res.ok ? res.json() : null;
+          })
+          .then(function (meta) {
+            mountBundle(meta && meta.version ? meta.version : '');
+          })
+          .catch(function () {
+            mountBundle('');
+          });
+      })();
+    </script>
+  </body>
+</html>
+

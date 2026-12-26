@@ -1,0 +1,119 @@
+{
+  "updatedAt": "2026-12-22T18:13:13.516Z",
+  "sources": [
+    {
+      "subjectId": "anatomy",
+      "name": "Anatomy",
+      "path": "./assets/aistudio/anatomy_mcq_a8b08da3.json",
+      "count": 355
+    },
+    {
+      "subjectId": "physiology",
+      "name": "Physiology",
+      "path": "./assets/aistudio/physiology_mcq.json",
+      "count": 327
+    },
+    {
+      "subjectId": "biochemistry",
+      "name": "Biochemistry",
+      "path": "./assets/aistudio/biochemistry_mcq.json",
+      "count": 220
+    },
+    {
+      "subjectId": "pathology",
+      "name": "Pathology",
+      "path": "./assets/aistudio/pathology_mcq.json",
+      "count": 91
+    },
+    {
+      "subjectId": "pharmacology",
+      "name": "Pharmacology",
+      "path": "./assets/aistudio/pharmacology_mcq.json",
+      "count": 211
+    },
+    {
+      "subjectId": "microbiology",
+      "name": "Microbiology",
+      "path": "./assets/aistudio/microbiology_mcq.json",
+      "count": 95
+    },
+    {
+      "subjectId": "forensic-medicine",
+      "name": "Forensic Medicine",
+      "path": "./assets/aistudio/forensic_medicine_mcq.json",
+      "count": 70
+    },
+    {
+      "subjectId": "ophthalmology",
+      "name": "Ophthalmology",
+      "path": "./assets/aistudio/ophthalmology_mcq.json",
+      "count": 105
+    },
+    {
+      "subjectId": "orthopedics",
+      "name": "Orthopedics",
+      "path": "./assets/aistudio/orthopedics_mcq.json",
+      "count": 43
+    },
+    {
+      "subjectId": "dermatology",
+      "name": "Dermatology",
+      "path": "./assets/aistudio/dermatology_mcq.json",
+      "count": 40
+    },
+    {
+      "subjectId": "psychiatry",
+      "name": "Psychiatry",
+      "path": "./assets/aistudio/psychiatry_mcq.json",
+      "count": 38
+    },
+    {
+      "subjectId": "ent",
+      "name": "ENT",
+      "path": "./assets/aistudio/ent_mcq.json",
+      "count": 105
+    },
+    {
+      "subjectId": "anesthesiology",
+      "name": "Anesthesiology",
+      "path": "./assets/aistudio/anesthesiology_mcq.json",
+      "count": 38
+    },
+    {
+      "subjectId": "radiology",
+      "name": "Radiology",
+      "path": "./assets/aistudio/radiology_mcq.json",
+      "count": 71
+    },
+    {
+      "subjectId": "pediatrics",
+      "name": "Pediatrics",
+      "path": "./assets/aistudio/pediatrics_mcq.json",
+      "count": 107
+    },
+    {
+      "subjectId": "community-medicine",
+      "name": "Community Medicine",
+      "path": "./assets/aistudio/community_medicine_mcq.json",
+      "count": 183
+    },
+    {
+      "subjectId": "medicine",
+      "name": "General Medicine",
+      "path": "./assets/aistudio/medicine_mcq.json",
+      "count": 214
+    },
+    {
+      "subjectId": "surgery",
+      "name": "General Surgery",
+      "path": "./assets/aistudio/surgery_mcq.json",
+      "count": 201
+    },
+    {
+      "subjectId": "obg",
+      "name": "Obstetrics & Gynecology",
+      "path": "./assets/aistudio/obg_mcq.json",
+      "count": 226
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Medial surface of mandible ramus">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Medial mandible bone -->
+    <path d="M 205 90 L 235 90 L 250 185 L 315 110 L 340 115 L 335 280 C 335 340, 295 365, 235 375 L 105 375 L 105 320 L 210 315 C 235 305, 240 265, 225 205 Z" fill="#EFE7D6" stroke="#78716C" stroke-width="2.5"/>
+    <!-- Teeth outlines -->
+    <rect x="115" y="290" width="22" height="30" rx="4" fill="#FFFFFF" stroke="#A8A29E" stroke-width="1.5"/>
+    <rect x="142" y="290" width="22" height="30" rx="4" fill="#FFFFFF" stroke="#A8A29E" stroke-width="1.5"/>
+    <rect x="169" y="290" width="24" height="30" rx="4" fill="#FFFFFF" stroke="#A8A29E" stroke-width="1.5"/>
+    <!-- Mylohyoid groove -->
+    <path d="M 272 225 L 195 335" stroke="#A8A29E" stroke-width="3" stroke-dasharray="5 3"/>
+    <!-- Mandibular foramen + Lingula -->
+    <ellipse cx="276" cy="212" rx="14" ry="18" fill="#44403C"/>
+    <path d="M 260 198 L 274 212 L 260 226 Z" fill="#D6D3D1" stroke="#78716C" stroke-width="1.5"/>
+    <!-- Pointer arrow -->
+    <line x1="415" y1="175" x2="294" y2="210" stroke="#DC2626" stroke-width="5" marker-end="url(#arrow)"/>
+  
+</svg>

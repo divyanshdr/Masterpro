@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Posterior abdominal wall muscles A B C D">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Lumbar vertebrae midline + Iliac crests + 12th rib -->
+    <rect x="292" y="65" width="56" height="295" rx="8" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <path d="M 175 110 L 292 75" stroke="#78716C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 465 110 L 348 75" stroke="#78716C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 145 275 Q 195 360, 292 375 L 292 415 L 155 375 Z" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <path d="M 495 275 Q 445 360, 348 375 L 348 415 L 485 375 Z" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <!-- D: Transversus abdominis (horizontal lateral fibers) -->
+    <path d="M 125 135 L 195 135 L 188 300 L 125 300 Z" fill="#E08B7C" fill-opacity="0.75" stroke="#9B4034" stroke-width="2"/>
+    <path d="M 445 135 L 515 135 L 515 300 L 452 300 Z" fill="#E08B7C" fill-opacity="0.75" stroke="#9B4034" stroke-width="2"/>
+    <!-- C: Quadratus lumborum -->
+    <path d="M 198 115 L 258 115 L 245 320 L 185 310 Z" fill="#D97B6C" stroke="#9B4034" stroke-width="2"/>
+    <path d="M 382 115 L 442 115 L 455 310 L 395 320 Z" fill="#D97B6C" stroke="#9B4034" stroke-width="2"/>
+    <!-- A: Psoas major -->
+    <path d="M 262 110 L 294 110 L 294 405 L 248 405 Z" fill="#C9695B" stroke="#7F1D1D" stroke-width="2"/>
+    <path d="M 346 110 L 378 110 L 392 405 L 346 405 Z" fill="#C9695B" stroke="#7F1D1D" stroke-width="2"/>
+    <!-- B: Psoas minor (slender belly + long tendon anterior to psoas major) -->
+    <path d="M 354 115 Q 368 155, 362 195 L 364 360" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+    <!-- Labels A, B, C, D -->
+    <circle cx="272" cy="245" r="18" fill="#1D4ED8"/><text x="272" y="251" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">A</text>
+    <line x1="405" y1="150" x2="368" y2="165" stroke="#1E293B" stroke-width="2.5"/>
+    <circle cx="420" cy="145" r="18" fill="#1D4ED8"/><text x="420" y="151" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">B</text>
+    <circle cx="222" cy="215" r="18" fill="#1D4ED8"/><text x="222" y="221" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">C</text>
+    <circle cx="155" cy="215" r="18" fill="#1D4ED8"/><text x="155" y="221" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">D</text>
+  
+</svg>

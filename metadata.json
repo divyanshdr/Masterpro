@@ -1,0 +1,8 @@
+{
+  "name": "FMGE Master Prep",
+  "description": "A web-based subject-wise MCQ app for medical aspirants, optimized for Android phones and tablets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

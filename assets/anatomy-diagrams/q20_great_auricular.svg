@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Cutaneous nerve crossing sternocleidomastoid">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Head & Neck profile -->
+    <path d="M 180 65 C 280 45, 420 75, 455 180 C 465 215, 435 255, 410 275 L 395 325 L 395 430 L 160 430 L 175 290 C 145 255, 130 165, 180 65 Z" fill="#F6D8C8" stroke="#B78B76" stroke-width="2"/>
+    <!-- Ear auricle -->
+    <path d="M 275 155 C 245 150, 240 225, 278 232 C 296 235, 305 210, 298 180 Z" fill="#ECC3AF" stroke="#A67560" stroke-width="2"/>
+    <!-- Parotid gland -->
+    <path d="M 295 190 Q 345 190, 355 235 Q 340 275, 300 265 Z" fill="#FDE68A" fill-opacity="0.7" stroke="#B45309" stroke-width="1.5"/>
+    <!-- SCM muscle -->
+    <path d="M 235 195 L 310 420 L 365 420 L 265 185 Z" fill="#D97B6C" fill-opacity="0.8" stroke="#9B4034" stroke-width="2"/>
+    <!-- Cutaneous nerves of cervical plexus (Erb point) -->
+    <path d="M 262 295 L 210 210" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+    <path d="M 268 305 L 370 305" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+    <!-- Highlighted ascending nerve crossing SCM toward ear lobule & angle of mandible -->
+    <path d="M 265 295 Q 285 245, 282 220" fill="none" stroke="#EAB308" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M 277 252 Q 305 242, 322 248" fill="none" stroke="#EAB308" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Arrow -->
+    <line x1="365" y1="190" x2="290" y2="232" stroke="#DC2626" stroke-width="4.5" marker-end="url(#arrow)"/>
+  
+</svg>

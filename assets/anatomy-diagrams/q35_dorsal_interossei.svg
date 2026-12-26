@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Dorsal interossei of hand">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Carpals base -->
+    <rect x="200" y="340" width="240" height="55" rx="14" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <!-- 5 Metacarpals (thumb left, 2-5) -->
+    <rect x="135" y="220" width="22" height="120" rx="8" transform="rotate(-24 146 280)" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <rect x="215" y="135" width="24" height="205" rx="8" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <rect x="285" y="120" width="24" height="220" rx="8" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <rect x="355" y="140" width="22" height="200" rx="8" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <rect x="422" y="165" width="20" height="175" rx="8" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <!-- Bipennate Dorsal Interossei highlighted -->
+    <path d="M 162 250 Q 195 210, 214 195 L 214 315 Q 190 295, 162 250 Z" fill="#E11D48" fill-opacity="0.85" stroke="#881337" stroke-width="1.5"/>
+    <path d="M 240 190 Q 262 175, 284 190 L 284 315 Q 262 300, 240 315 Z" fill="#E11D48" fill-opacity="0.85" stroke="#881337" stroke-width="1.5"/>
+    <path d="M 310 195 Q 332 180, 354 195 L 354 315 Q 332 300, 310 315 Z" fill="#E11D48" fill-opacity="0.85" stroke="#881337" stroke-width="1.5"/>
+    <path d="M 378 210 Q 400 195, 421 210 L 421 315 Q 400 300, 378 315 Z" fill="#E11D48" fill-opacity="0.85" stroke="#881337" stroke-width="1.5"/>
+    <!-- Central axis line on 3rd digit + outward abduction arrows -->
+    <line x1="297" y1="65" x2="297" y2="115" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="245" y1="95" x2="195" y2="85" stroke="#1D4ED8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+    <line x1="350" y1="95" x2="405" y2="85" stroke="#1D4ED8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+    <line x1="415" y1="125" x2="468" y2="112" stroke="#1D4ED8" stroke-width="4" marker-end="url(#arrowBlue)"/>
+    <line x1="120" y1="190" x2="120" y2="140" stroke="#DC2626" stroke-width="4" marker-end="url(#arrow)"/>
+  
+</svg>

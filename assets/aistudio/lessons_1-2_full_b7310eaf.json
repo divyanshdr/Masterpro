@@ -1,0 +1,624 @@
+[
+ {
+  "lesson": 1,
+  "number": 1,
+  "page": 7,
+  "question": "What is the most common cause of cell injury?",
+  "options": {
+   "A": "Hypoxia",
+   "B": "Immunologic reactions",
+   "C": "Drug-induced",
+   "D": "Nutritional imbalance"
+  },
+  "correct": "A",
+  "explanation": "Correct answer: A) Hypoxia\nExplanation:\n• Hypoxia is the most common cause of cell injury.\n• The mechanism of hypoxic cell injury is reduced oxidative respiration.\n• The most common cause of hypoxia is ischemia.\nCauses of cell injury include:\n• Hypoxia\n• Physical agents\n• Chemical agents and drugs\n• Infectious agents\n• Immunologic reactions\n• Genetic abnormalities\n• Nutritional imbalances",
+  "why_others_wrong": {
+   "B": "Immune injury is a recognised cause but much less frequent than oxygen lack.",
+   "C": "Drugs and chemicals are important but not the commonest.",
+   "D": "Nutritional imbalance is common in some populations, but ranks below hypoxia."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 2,
+  "page": 7,
+  "question": "Identify the correct combination of most and least sensitive cells to hypoxia.",
+  "options": {
+   "A": "Most sensitive - hepatocytes and least sensitive - Lymphocytes",
+   "B": "Most sensitive - bone marrow cells and least sensitive - nerve cells",
+   "C": "Most sensitive - retina and least sensitive - adipose tissue",
+   "D": "Most sensitive - neurons and least sensitive - fibroblasts"
+  },
+  "correct": "D",
+  "explanation": "Correct answer: D) Most sensitive - neurons and least sensitive - fibroblasts\nExplanation:\n• The cells most sensitive to hypoxia are neurons and the least sensitive are fibroblasts.\n• CA1 Neurons of the hippocampus are the most sensitive to hypoxia.",
+  "why_others_wrong": {
+   "A": "Hepatocytes are not the most sensitive, and lymphocytes are not the most resistant.",
+   "B": "Neurons are the most sensitive cells, so they cannot be the least.",
+   "C": "Neither is the recognised extreme pair; fibroblasts are the standard resistant example."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 3,
+  "page": 7,
+  "question": "Which among the following is not a feature of reversible cell injury?",
+  "options": {
+   "A": "Large amorphous densities in the mitochondria",
+   "B": "Decrease in ATP generation",
+   "C": "Swelling of the endoplasmic reticulum",
+   "D": "Detachment of ribosomes from granular ER"
+  },
+  "correct": "A",
+  "explanation": "Correct Answer: A) Large Amorphous densities.\nExplanation:\nLarge amorphous densities are seen in the mitochondria in irreversible cell injury .\nThe following changes occur in reversible cell injury:\n• Cellular swelling: Earliest change ATP depletion leads to sodium-potassium pump failure\nNa and water accumulate within the cell, causing cellular swelling\n• ATP depletion leads to sodium-potassium pump failure\n• Na and water accumulate within the cell, causing cellular swelling\n• Fatty change: Seen in cells involved in or dependent on fat metabolism (liver hepatocytes\nand myocardial cells)\n• Seen in cells involved in or dependent on fat metabolism (liver hepatocytes and myocardial\ncells)\n• Ultrastructural findings: Mitochondrial swelling and small amorphous densities Plasma\nmembrane blebs Swelling of the endoplasmic reticulum (ER) Detachment of ribosomes from\ngranular ER (Decreased protein synthesis and increased fatty changes). Nuclear changes\nlike disaggregation of granular and fibrillar filaments. Myelin figures.\n• Mitochondrial swelling and small amorphous densities\n• Plasma membrane blebs\n• Swelling of the endoplasmic reticulum (ER)\n• Detachment of ribosomes from granular ER (Decreased protein synthesis and increased\nfatty changes).\n• Nuclear changes like disaggregation of granular and fibrillar filaments.\n• Myelin figures.\n• Mitochondrial swelling and small amorphous densities\n• Plasma membrane blebs\n• Swelling of the endoplasmic reticulum (ER)\n• Detachment of ribosomes from granular ER (Decreased protein synthesis and increased\nfatty changes).\n• Nuclear changes like disaggregation of granular and fibrillar filaments.\n• Myelin figures.\nMyelin figures:\n• These are derived from the membranes of the cell.\n• These are concentric lamellations which are made up of phospholipids and calcium.\n• Myelin figures are seen in both reversible and irreversible cell injury.",
+  "why_others_wrong": {
+   "B": "Falling ATP is an early, reversible change.",
+   "C": "ER swelling occurs in reversible injury.",
+   "D": "Ribosome detachment is reversible and lowers protein synthesis."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 4,
+  "page": 7,
+  "question": "Which of the following are features of irreversible cell injury? Increased eosinophilia Pyknosis Decrease in ATP production Small amorphous densities in mitochondria",
+  "options": {
+   "A": "1,2",
+   "B": "1,2,3,4",
+   "C": "1,2,4",
+   "D": "2,3"
+  },
+  "correct": "A",
+  "explanation": "Correct answer: A) 1,2\nExplanation:\nThe correct statements regarding features of irreversible cell injury are statements 1 and 2.\nIrreversible cell injury:\nDefining features:\nTwo defining moments of irreversible cell injury are\nSevere Membrane Damage: The inflow of calcium occurs. It Severe Mitochondrial Damage: The calcium sits\ncauses the activation of three enzymes: on the mitochondria causing Amorphous\na. Phospholipase Flocculent Densities\nb. Protease\nc. Nuclease\nNuclear Changes in Cell Injury:\nThree stages of nuclear changes in cell injury are:\nPyknosis: The nucleus becomes small and dark due to the nuclear chromatin condensing.\nKaryorrhexis: There will be Nuclear Fragmentation\nKaryolysis : The nucleus gets dissolved.\n• Increased eosinophilia is seen in H&E; stains due to the loss of cytoplasmic RNA and\naccumulation of denatured cytoplasmic proteins (which bind the red dye eosin).\n• Statements 3 and 4: A decrease in ATP production and small amorphous densities in the\nmitochondria are features of reversible cell injury.\nReversible cell injury Irreversible cell injury\nDecreased ATP production - Failure of Na+ K+ ATPase Severe Membrane Damage: The inflow of calcium\npump - Cellular, ER, and mitochondrial swelling. occurs. It causes the activation of three enzymes:\nAnaerobic glycolysis - Acidic pH- Clumping of nuclear a. Phospholipase\nchromatin b. Protease\nDetachment of ribosomes from rough ER- Decreased c. Nuclease\nprotein synthesis and fatty change. Severe Mitochondrial Damage: The calcium sits on the\nmitochondria causing Amorphous Flocculent Densities\nMyelin figures/ concentric lamellations: seen in both reversible and irreversible cell injury.",
+  "why_others_wrong": {
+   "B": "Includes 3 and 4, which are reversible changes.",
+   "C": "Includes 4 (small densities), which is reversible.",
+   "D": "3 is reversible, and 1 is left out."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 5,
+  "page": 8,
+  "question": "Match the following descriptions of the nuclear changes in irreversible cell injury. I. Pyknosis a. Nuclear fragmentation II. Karyorrhexis b. Dissolution of nucleus III. Karyolysis c. Shrinking of the nucleus and clumping of nuclear chromatin I. Pyknosis a. Nuclear fragmentation II. Karyorrhexis b. Dissolution of nucleus III. Karyolysis c. Shrinking of the nucleus and clumping of nuclear chromatin",
+  "options": {
+   "A": "I-a, II-b, III-c",
+   "B": "I-b, II-c, III-a",
+   "C": "I-c, II-a, III-b",
+   "D": "I-c, II-b, III-a"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) I-c, II-a, III-b\nExplanation:\nThe nuclear changes seen in irreversible cell injury are as follows:\nPyknosis Shrinking of the nucleus and clumping of nuclear chromatin\nKaryorrhexis Nuclear fragmentation\nKaryolysis Dissolution of nucleus",
+  "why_others_wrong": {
+   "A": "Pyknosis is shrinkage, not fragmentation.",
+   "B": "Pyknosis is not dissolution.",
+   "D": "Karyorrhexis is fragmentation, not dissolution."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 6,
+  "page": 8,
+  "question": "Which of the following is the most important electron microscopic finding in irreversible cell injury?",
+  "options": {
+   "A": "Small amorphous densities in the mitochondria",
+   "B": "Swelling of the endoplasmic reticulum",
+   "C": "Large amorphous densities in the mitochondria",
+   "D": "Detachment of ribosomes from the granular endoplasmic reticulum"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Large amorphous densities in the mitochondria\nExplanation:\n• Large amorphous densities in the mitochondria are the most important electron microscopic\nfinding in irreversible cell injury.\n• It occurs due to an increased calcium influx in the mitochondria. The findings can be\nobserved only in electron microscopy.\nIrreversible cell injury:\nDefining features:\n• Severe membrane damage.\n• Severe mitochondrial damage leads to the formation of large, flocculant, amorphous\ndensities due to increased calcium influx.",
+  "why_others_wrong": {
+   "A": "Small densities are seen in reversible injury.",
+   "B": "ER swelling is reversible.",
+   "D": "Ribosome detachment is reversible."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 7,
+  "page": 9,
+  "question": "Which of the following statements regarding free radical injury is true?",
+  "options": {
+   "A": "Free radicals are highly stable molecules with unpaired electrons that contribute positively to cellular functions.",
+   "B": "Free radical injury can lead to cell damage through lipid peroxidation, protein oxidation, and DNA strand breaks.",
+   "C": "Antioxidants play a minor role in protecting cells from free radical damage.",
+   "D": "Free radicals primarily cause cell death through apoptosis and do not contribute to necrosis."
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) Free radical injury can lead to cell damage through lipid peroxidation, protein\noxidation, and DNA strand breaks.\nExplanation:\nFree radical injury can indeed lead to cell damage through processes such as lipid peroxidation\n(which damages cell membranes), protein oxidation (which affects enzyme function and\nstructural integrity), and DNA strand breaks (which can lead to mutations).",
+  "why_others_wrong": {
+   "A": "Free radicals are unstable and highly reactive.",
+   "C": "Antioxidants are a major defence.",
+   "D": "They can cause necrosis as well as apoptosis."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 8,
+  "page": 9,
+  "question": "A sample of tissue preparation is subjected to oxidative stress under experimental conditions. Different types of free radicals are generated in the process. However, the researcher wants to work on the most potent and reactive free radicals among the ones generated. Which of the following will he be working on?",
+  "options": {
+   "A": "Hydroxyl radical (OH•)",
+   "B": "Nitric oxide radical (NO•)",
+   "C": "Superoxide anion radical (O2•-)",
+   "D": "Peroxyl radical (ROO•)"
+  },
+  "correct": "A",
+  "explanation": "Correct answer: A) Hydroxyl radical.\nExplanation:\n• The hydroxyl radical (OH•) is considered the most potent and reactive free radical due to its\nhigh reactivity and ability to quickly react with cellular components, leading to oxidative\ndamage.\n• Hydroxyl radicals are primarily formed through the Fenton reaction, which involves the\ninteraction of hydrogen peroxide (H2O2) with transition metal ions such as iron (Fe) or\ncopper (Cu).\n• Another source of hydroxyl radicals is the Haber-Weiss reaction, which occurs in the\npresence of superoxide radicals (O2-) and hydrogen peroxide.\nAntioxidants:\nNon-Enzymatic Enzymatic\nVitamin E, A, and C. Superoxide dismutase.\n(Vitamin A is not an antioxidant in the aqueous humor of eye. Catalase.\nSe, Mn, Zn. Glutathione peroxidase.",
+  "why_others_wrong": {
+   "B": "Important signalling radical, but far less reactive than OH•.",
+   "C": "Mainly a precursor of H2O2 and OH•; less reactive.",
+   "D": "Reactive in lipid peroxidation chains, but weaker than OH•."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 9,
+  "page": 9,
+  "question": "Which of the following is a telltale sign of free radical injury in cells?",
+  "options": {
+   "A": "Increased antioxidant levels in the cell",
+   "B": "Decreased lipid peroxidation products",
+   "C": "Generation of Lipofuscin and stress markers such as malondialdehyde (MDA)",
+   "D": "Enhanced cellular energy production."
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Generation of Lipofuscin and stress markers such as malondialdehyde\n(MDA).\nExplanation:\n• Free radical injury results in oxidative stress, leading to the accumulation of oxidative stress\nmarkers such as malondialdehyde (MDA) and the generation of Lipofuscin.\n• These are the tell-tale signs of free radical injury.\n• On ageing, atrophy of organs occur, causing free radical injury.\n• Lipofuscin gets deposited on this, hence it is responsible for brown atrophy of liver and\nheart. HPE: Perinuclear brown pigment. Special stain: Oil red - 0.\n• HPE: Perinuclear brown pigment.\n• Special stain: Oil red - 0.",
+  "why_others_wrong": {
+   "A": "Oxidative stress usually depletes antioxidants.",
+   "B": "Lipid peroxidation products increase.",
+   "D": "Mitochondrial damage reduces energy production."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 10,
+  "page": 10,
+  "question": "What is the primary function of superoxide dismutase (SOD) in cells?",
+  "options": {
+   "A": "Activation of inflammatory responses.",
+   "B": "Generation of reactive oxygen species (ROS)",
+   "C": "Neutralization of superoxide anion radicals (O2•-) into hydrogen peroxide (H2O2)",
+   "D": "Promotion of lipid peroxidation."
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Neutralization of superoxide anion radicals (O2•-) into hydrogen peroxide\n(H2O2)\nExplanation:\n• Superoxide dismutase (SOD) is an important enzyme found in cells that plays a crucial role\nin antioxidant defence mechanisms.\n• Its primary function is to catalyze the conversion of superoxide radicals (O2•-) into oxygen\n(O2) and hydrogen peroxide (H2O2).\n• SOD is classified into different types based on its metal cofactor, such as Copper/zinc SOD\n(Cu/Zn SOD) found in the cytoplasm Manganese SOD (Mn-SOD) in the mitochondria\nExtracellular SOD (EC-SOD) located outside the cell.\n• Copper/zinc SOD (Cu/Zn SOD) found in the cytoplasm\n• Manganese SOD (Mn-SOD) in the mitochondria\n• Extracellular SOD (EC-SOD) located outside the cell.\nAntioxidants:\nNon-Enzymatic Enzymatic\nVitamin E, A, and C. Superoxide dismutase.\n(Vitamin A is not an antioxidant in the aqueous humor of eye. Catalase.\nSe, Mn, Zn. Glutathione peroxidase.",
+  "why_others_wrong": {
+   "A": "Activating inflammation is not its function.",
+   "B": "It removes superoxide; H2O2 is a product, but the purpose is detoxification.",
+   "D": "It limits lipid peroxidation."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 11,
+  "page": 10,
+  "question": "A 50-year-old male presents with progressive weakness and muscle atrophy, primarily affecting his arms and legs. He reports difficulty with tasks such as buttoning shirts and lifting objects. On examination, you note fasciculations in his upper extremities and decreased muscle strength. His reflexes are brisk, and there is no sensory deficit. Nerve conduction studies show signs of denervation. Genetic testing reveals a mutation in the SOD1 gene. Based on this clinical scenario, what is the most likely diagnosis for this patient?",
+  "options": {
+   "A": "Multiple sclerosis",
+   "B": "Myasthenia gravis",
+   "C": "Amyotrophic lateral sclerosis",
+   "D": "Guillain-Barré syndrome"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Amyotrophic lateral sclerosis (ALS)\nExplanation\n• The SOD1 gene encodes for the enzyme superoxide dismutase 1 (SOD1), which plays a\ncrucial role in protecting cells (Brain) from oxidative stress.\n• Mutations in the SOD1 gene are associated with familial cases of amyotrophic lateral\nsclerosis (ALS).\n• ALS is a progressive neurodegenerative disease that affects motor neurons in the brain\nand spinal cord, leading to muscle weakness, atrophy, and eventually paralysis.\n• Mutant forms of SOD1 can have toxic effects on neurons.\nMutations in the SOD1 gene are associated with familial cases of amyotrophic lateral sclerosis\n(ALS).\nALS is a progressive neurodegenerative disease that affects motor neurons in the brain and\nspinal cord, leading to muscle weakness, atrophy, and eventually paralysis.\nMutant forms of SOD1 can have toxic effects on neurons.",
+  "why_others_wrong": {
+   "A": "MS is central demyelination: sensory signs are common and fasciculations are not typical.",
+   "B": "Myasthenia gives fatigable weakness without fasciculations or brisk reflexes.",
+   "D": "Guillain-Barré causes areflexia, not hyperreflexia."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 12,
+  "page": 10,
+  "question": "Which of the following best describes the primary function of chaperones within the cellular environment?",
+  "options": {
+   "A": "Facilitating the degradation of misfolded proteins",
+   "B": "Promoting protein folding and preventing misfolding",
+   "C": "Catalyzing enzymatic reactions by providing a scaffold",
+   "D": "Transporting proteins across cellular membranes"
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) Promoting protein folding and preventing misfolding\nExplanation:\n• Chaperones in the ER are responsible for properly folding newly synthesized proteins, and\nmisfolded polypeptides are shuttled into the cytoplasm where they are ubiquitinated and\ntargeted for proteolysis in proteasomes.\n• If unfolded or misfolded proteins accumulate in the ER, they trigger the unfolded protein\nresponse.\n• The unfolded protein response activates signalling pathways that increase the production of\nchaperones, enhance proteasomal degradation of abnormal proteins, and slow protein\ntranslation, thus reducing a load of misfolded proteins in the cell.\nDisease Misfolded protein\nCreutzfeldt-Jacob disease Prions\nCystic fibrosis Cystic fibrosis transmembrane conductance regulator (CFTR)",
+  "why_others_wrong": {
+   "A": "Degradation is mainly the job of proteasomes and lysosomes.",
+   "C": "That describes scaffold or enzyme function, not the main chaperone role.",
+   "D": "Some chaperones assist translocation, but folding is the primary role."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 1,
+  "number": 13,
+  "page": 11,
+  "question": "Which of the following pathways are responsible for the pathogenesis of ALS?",
+  "options": {
+   "A": "Autophagy-lysosome pathway",
+   "B": "Ubiquitin-proteasome pathway",
+   "C": "Endocytic pathway",
+   "D": "Apoptotic pathway"
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) Ubiquitin-proteasome pathway\nExplanation:\n• The ubiquitin-proteasome pathway is primarily responsible for the degradation of misfolded\nproteins within the cell.\n• In this pathway, misfolded or damaged proteins are tagged with ubiquitin molecules, which\ntarget them for degradation by the proteasome, a large multi-subunit protein complex.\n• Dysfunction of the ubiquitin-proteasome pathway can lead to the accumulation of misfolded\nproteins and contribute to the pathogenesis of neurodegenerative diseases such as\namyotrophic lateral sclerosis (ALS) and Parkinson's disease.\nCell Death",
+  "why_others_wrong": {
+   "A": "Also implicated in ALS, but the bank keys the proteasome pathway.",
+   "C": "Not the pathway this question is testing.",
+   "D": "Neuron death is a consequence, not the initiating defect."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 1,
+  "page": 23,
+  "question": "Which of the following is true about coagulative necrosis?",
+  "options": {
+   "A": "It is the least common type of necrosis",
+   "B": "Brain is most likely to undergo coagulative necrosis",
+   "C": "It causes a wedge-shaped necrosis in the affected organs",
+   "D": "The tissue architecture is lost"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) It causes a wedge-shaped necrosis in the affected organs\nExplanation:\nCoagulative Necrosis:\n• Most common type of necrosis.\n• Seen in solid organs like the kidney, liver, and heart (Option A) . (Brain and Pancreas show\nliquefactive necrosis)\n• Grossly, wedge-shaped necrosis is seen.\n• Tissue architecture is preserved.\n• Microscopically, ghost cells are seen. These show preserved outlines but details are lost.\nSheets of ghost cells are known to form tombstone appearance.\n• These show preserved outlines but details are lost.\n• Sheets of ghost cells are known to form tombstone appearance.\n• The tissue architecture is preserved despite cell death (As there is no proteolysis due to\ndenaturation of enzymes along with structural proteins), making it a hallmark of coagulative\nnecrosis.\n• These show preserved outlines but details are lost.\n• Sheets of ghost cells are known to form tombstone appearance.",
+  "why_others_wrong": {
+   "A": "It is the most common type.",
+   "B": "Brain infarcts undergo liquefactive necrosis.",
+   "D": "Architecture is preserved at first."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 2,
+  "page": 23,
+  "question": "A 65 year male presents with weakness on the right half of his body. He is a known case of atrial fibrillation, not on any treatment. CT angiography shows a complete occlusion of a small branch of the middle cerebral artery. What is the most likely change seen in this pathology?",
+  "options": {
+   "A": "Coagulative necrosis",
+   "B": "Liquefactive necrosis",
+   "C": "Apoptosis",
+   "D": "Fibrinoid necrosis"
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) Liquefactive necrosis\nExplanation:\n• The given clinical scenario is suggestive of ischemic stroke due to thromboembolism.\n• The affected area of the brain shows liquefaction necrosis.\nLiquefactive necrosis: (AKA Colliquative Necrosis)\n• It is characterized by the digestion of dead cells, transforming the tissue into a viscous\nliquid.\n• The architecture of the tissue is lost here due to liquefaction.\n• It is seen in, Hypoxic death of cells in CNS (Due to Hydrolytic enzymes) Abscess (Due to\nenzymes from leukocytes) Wet gangrene.\n• Hypoxic death of cells in CNS (Due to Hydrolytic enzymes)\n• Abscess (Due to enzymes from leukocytes)\n• Wet gangrene.",
+  "why_others_wrong": {
+   "A": "Typical of infarcts in solid organs, not brain.",
+   "C": "Some penumbral apoptosis occurs, but the infarct core liquefies.",
+   "D": "Seen in immune or hypertensive vessel injury."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 3,
+  "page": 23,
+  "question": "A 45-year-old man presents to the clinic with a persistent cough, weight loss, and night sweats. A chest X-ray shows cavitary lesions in the upper lobes of the lungs. Sputum analysis is positive for acid-fast bacilli. A biopsy is taken, and a cut section of the lung is shown below.What type of necrosis is most likely present in this patient's lung tissue?",
+  "options": {
+   "A": "Coagulative necrosis",
+   "B": "Caseous necrosis",
+   "C": "Fatty necrosis",
+   "D": "Liquefactive necrosis"
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) Caseous necrosis\nExplanation:\nCaseous necrosis:\n• Caseous necrosis is characterized by a cheese-like appearance of affected tissues\n• Results from the combination of coagulative necrosis (a most common form of necrosis)\nand liquefactive necrosis.\n• It is associated with high lipid content in the cell walls\n• Commonly seen in conditions such as Tuberculosis (caseating granuloma with mycolic acid\ndeposition), Fungal infections (histoplasmosis, coccidioidomycosis), Syphilis.\n• Tuberculosis (caseating granuloma with mycolic acid deposition),\n• Fungal infections (histoplasmosis, coccidioidomycosis),\n• Syphilis.",
+  "why_others_wrong": {
+   "A": "Coagulative necrosis keeps a firm tissue outline, not cheesy debris.",
+   "C": "Occurs in pancreas, breast and omentum.",
+   "D": "Gives pus or fluid-filled cavities, typical of bacterial abscess."
+  },
+  "needs_image": true,
+  "review_note": null,
+  "image_files": [
+   "o-24_1.jpg"
+  ]
+ },
+ {
+  "lesson": 2,
+  "number": 4,
+  "page": 24,
+  "question": "Which of the following conditions does not involve fibrinoid necrosis?",
+  "options": {
+   "A": "Systemic Lupus Erythematosus.",
+   "B": "Malignant hypertension",
+   "C": "Atherosclerosis",
+   "D": "Polyarteritis Nodosa (PAN)"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Atherosclerosis\nExplanation:\n• Fibrinoid necrosis is associated with antibody-antigen complex—---> immune complex\ndeposition in vessel walls—---> a fibrin-like appearance in vessel walls.\n• It's seen in type I or III hypersensitivity reactions.\n• Observed in conditions like, Polyarteritis nodosa (PAN) Rheumatic heart disease (with\nAschoff bodies), Systemic lupus erythematosus (SLE) and Malignant hypertension.\n• Polyarteritis nodosa (PAN)\n• Rheumatic heart disease (with Aschoff bodies),\n• Systemic lupus erythematosus (SLE) and\n• Malignant hypertension.",
+  "why_others_wrong": {
+   "A": "Immune complex vasculitis causes fibrinoid necrosis.",
+   "B": "Very high pressure damages vessel walls with fibrinoid change.",
+   "D": "Classic cause of fibrinoid necrosis."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 5,
+  "page": 24,
+  "question": "Based on the provided image, which features are indicative of the type of gangrene depicted?",
+  "options": {
+   "A": "Presence of gas bubbles in the affected tissue",
+   "B": "Formation of bullae filled with fluid",
+   "C": "Dry, shrunken, and mummified appearance with a clear demarcation",
+   "D": "Presence of foul-smelling discharge and crepitus on palpation"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Dry, shrunken, and mummified appearance with a clear demarcation\nExplanation:\nDifference between dry gangrene and wet gangrene:\nDry gangrene Wet gangrene\nSite Commonly limbs More common in the bowel\nMechanism Arterial occlusion More commonly, venous obstruction\nPathology Coagulative necrosis Liquefactive necrosis\nMacroscopy Organ dry, shrunken, and black Part is moist, soft, swollen, rotten,\nand dark\nLine of demarc Present - at the junction between healthy and No clear-cut line of demarcation\nation gangrenous part\nInfection No infection Infection present, with pus formation.\nDry gangrene Wet gangrene\nPrognosis Generally better due to little septicemia. Generally poor due to profound\ntoxaemia.\nOptions A, B, and D describe features more characteristic of wet or gas gangrene.",
+  "why_others_wrong": {
+   "A": "Gas suggests gas gangrene.",
+   "B": "Fluid bullae suggest wet or gas gangrene.",
+   "D": "Foul discharge and crepitus indicate infection, not dry gangrene."
+  },
+  "needs_image": true,
+  "review_note": null,
+  "image_files": [
+   "o-25_1.jpg"
+  ]
+ },
+ {
+  "lesson": 2,
+  "number": 6,
+  "page": 25,
+  "question": "Identify the correctly matched pair among the following",
+  "options": {
+   "A": "Coagulative necrosis- Leucocytic enzymes- Brain",
+   "B": "Liquefactive necrosis- Lysosomal enzymes - Heart",
+   "C": "Fat necrosis- Pancreatic lipase- Omentum",
+   "D": "Fibrinoid necrosis- Bacterial enzymes- Leg"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Fat necrosis- Pancreatic lipase- Omentum\nExplanation:\n• Among the given options, the correctly represented pathology is fat necrosis caused by\npancreatic lipases in the breast.\n• Different types of necrosis have varied pathology seen in specific organs\nType Pathology Conditions\nof nec\nrosis\nCoag Lysosomal enzymes derived from Ischemia in all organs except the brain\nulativ infiltrating leukocytes\ne\nLiquef Microbes stimulating leukocyte enzymes Bacterial and fungal infections\nactive Ischemia in brain\nCase Formation of granuloma by lymphocytes and Tuberculosis,Fungal infections( Histoplasmosis,\nous activated macrophages (giant cells, epithelioid cells). Coccidioidomycosis) ,Syphilis\nGangr Ischemia and necrosis Lower and upper limb\nenous\nFat ne Pancreatic enzymes leak out of Pancreatitis, traumatic fat necrosis of the breast.\ncrosis damaged acinar cells\nFibrin Immune reactions involving blood vessels Polyarteritis nodosa, SLE, Arthus reaction,\noid rheumatic heart disease, malignant hypertension,\netc.",
+  "why_others_wrong": {
+   "A": "Coagulative necrosis is from protein denaturation, and brain liquefies.",
+   "B": "Heart infarcts are coagulative.",
+   "D": "Fibrinoid necrosis is immune or pressure related, not bacterial."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 7,
+  "page": 25,
+  "question": "Which of the following statements about apoptosis is false?",
+  "options": {
+   "A": "Characterized by the activation of caspases leading to DNA fragmentation.",
+   "B": "Inflammatory response and release of damage-associated molecular patterns (DAMPs).",
+   "C": "Chromatin condensation and formation of cytoplasmic blebs.",
+   "D": "Eliminates cells that are injured beyond repair without eliciting a host reaction."
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) Inflammatory response and release of damage-associated molecular\npatterns (DAMPs).\nExplanation:\nApoptosis (Caspase dependent programmed cell death):\n• It is an active process.\n• It eliminates cells that are injured beyond repair without eliciting a host reaction, thus\nlimiting collateral tissue damage.\n• Apoptosis results from the activation of enzymes called caspases leading to DNA\nfragmentation.\n• The process of apoptosis may be divided into an initiation phase , during which caspases9\n(intrinsic pathway), 8,10 (extrinsic pathway) become catalytically active and unleash a\ncascade of other caspases, and an execution phase , during which the terminal caspases\n3,6,7 trigger cellular fragmentation.\nMorphological features:-\n• Cell shrinkage\n• Chromatin condensation\n• Formation of cytoplasmic blebs and apoptotic bodies\n• Phagocytosis of apoptotic bodies, usually by macrophages.\nHistopathology:\nIn H&E-stained; tissue, the apoptotic cell appears as a round or oval mass of intensely\neosinophilic cytoplasm with fragments of dense nuclear chromatin.\nInflammatory response and release of damage-associated molecular patterns (DAMPs) is a\nprocess that occurs during necrosis. ( Option B )",
+  "why_others_wrong": {
+   "A": "True: caspases cause DNA fragmentation.",
+   "C": "True: typical morphology.",
+   "D": "True: no host inflammatory reaction."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 8,
+  "page": 26,
+  "question": "Match the following apoptotic genes with their functions: 1. BCL2 , MCL1 a. Allows cytochrome c leakage 2. BAX, BAK b. Initiates apoptosis when upregulated 3. BAD, BID, NOXA c. Prevents leakage of cytochrome C from the cytosol 1. BCL2 , MCL1 a. Allows cytochrome c leakage 2. BAX, BAK b. Initiates apoptosis when upregulated 3. BAD, BID, NOXA c. Prevents leakage of cytochrome C from the cytosol",
+  "options": {
+   "A": "1-b , 2-c , 3-a",
+   "B": "1-c , 2-a , 3-b",
+   "C": "1-a , 2-b , 3-c",
+   "D": "1-b , 2-a , 3-c"
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) 1-c , 2-a , 3-b\nExplanation:\n• Anti Apoptotic genes :- BCL-2 , BCL-XL , MCL-1\n• Pro Apoptotic genes:- BAX and BAK\n• Apoptosis initiators:- BAD, BIM, BID, Noxa and Puma",
+  "why_others_wrong": {
+   "A": "BCL2/MCL1 prevent leakage; they do not initiate apoptosis.",
+   "C": "Reverses the roles of BCL2 and BAD/BID.",
+   "D": "BCL2/MCL1 do not initiate apoptosis."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 9,
+  "page": 26,
+  "question": "Arrange the steps of the extrinsic pathway of apoptosis in the correct order. i. Binding of Fas ligand of T cells to Fas ii. Trimerization of Fas iii. Activation of caspase 8, 10. iv. Formation of FADD",
+  "options": {
+   "A": "i>ii>iii>iv",
+   "B": "iii>i>ii>iv",
+   "C": "i>ii>iv>iii",
+   "D": "iv>i>ii>iii"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) i>ii>iv>iii\nExplanation:\n• Apoptosis occurs in two steps: Initiation and execution.\n• The initiation phase contains extrinsic and intrinsic pathways.\nThe extrinsic pathway of apoptosis occurs in the following order.\n• This along with the activation of the intrinsic pathway leads to the execution phase and\napoptosis.\n• FLIP protein inhibits the conversion of Procaspases to caspases.",
+  "why_others_wrong": {
+   "A": "Places caspase activation before FADD recruitment.",
+   "B": "Caspase activation cannot come first.",
+   "D": "FADD forms only after Fas trimerises."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 10,
+  "page": 26,
+  "question": "Which of the following forms the apoptosome complex?",
+  "options": {
+   "A": "SMAC, DIABLO",
+   "B": "Cyt C and Apaf",
+   "C": "Procaspase 9 and Caspase 9",
+   "D": "Caspase 3, 6, 7"
+  },
+  "correct": "B",
+  "explanation": "Correct answer: B) Cyt C and Apaf\nExplanation :\nThe apoptosome complex is made up of Cyt C and Apoptosis activating factor 1.\n• The intrinsic pathway of apoptosis, also known as the mitochondrial pathway, is involved in\nthe initiation phase of apoptosis.",
+  "why_others_wrong": {
+   "A": "These block inhibitors of apoptosis; they are not the apoptosome.",
+   "C": "Procaspase 9 is recruited and activated by the complex.",
+   "D": "Executioner caspases act downstream."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 11,
+  "page": 27,
+  "question": "Which of the following substances is not a component of ‘eat-me signals’ of efferocytosis?",
+  "options": {
+   "A": "C1q",
+   "B": "Thrombospondin",
+   "C": "Phosphatidyl serine",
+   "D": "Fas Ligand"
+  },
+  "correct": "D",
+  "explanation": "Correct answer. D) Fas Ligand\nExplanation :\nFas ligand is a component of Apoptosis and not efferocytosis.\nEfferocytosis:\n• The apoptotic bodies give the eat-me signals, which are expressed as C1q,\nThrombospondin, and PS (Phosphatidyl Serine).\n• In the normal cell, the Phosphatidyl Serine is present in the inner leaflet, but in the apoptotic\ncell, it comes out. This is known as Phosphatidyl Serine Flipping (Defective in Scott\nsyndrome).\n• This is known as Phosphatidyl Serine Flipping (Defective in Scott syndrome).\n• Based on this flipping, the Macrophage engulfs the apoptotic bodies, which is called\nEfferocytosis.\n• Efferocytosis involves macrophages, epithelial cells, and fibroblasts.\n• The term \"efferosome\" refers to a fluid-filled membrane vesicle that engulfs dead cells.\n• It works in coordination with apoptosis because efferosomes engulf apoptotic cells before\nthey are bleached out.\n• Defects in efferocytosis are seen in SLE, cystic fibrosis, COPD, etc.\n• This is known as Phosphatidyl Serine Flipping (Defective in Scott syndrome).\nNote : Cancer cells express CD47 to Macrophages. CD47 is a \"Do not Eat me\" signal.",
+  "why_others_wrong": {
+   "A": "C1q coats apoptotic cells for uptake.",
+   "B": "Thrombospondin bridges them to phagocytes.",
+   "C": "Flipped phosphatidylserine is the main eat-me signal."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 12,
+  "page": 27,
+  "question": "Which of the following cell deaths shows pattern B?",
+  "options": {
+   "A": "Apoptosis",
+   "B": "Necrosis",
+   "C": "Both",
+   "D": "None of the above"
+  },
+  "correct": "A",
+  "explanation": "Correct answer: A) Apoptosis\nExplanation:\nApoptosis Necrosis\nDefinitio Programmed cell death, an orderly, regulated Unregulated cell death due to injury or stress.\nn process. Always pathologic.\nBoth Physiologic and pathologic\nTriggerin Controlled signals (e.g., intrinsic or extrinsic Acute cell injury (e.g., trauma, infection, ischemia).\ng pathways).\nApoptosis Necrosis\nCellular Cell shrinkage, chromatin condensation, Cell swelling, membrane rupture, organelle damage,\nMorphol membrane blebbing. Nucleus (Pyknosis, Karyorrhexis, Karyolysis).\nogy\nInflamm No inflammation; phagocytes quickly remove Induces inflammation due to release of cell contents.\nation apoptotic bodies.\nEnergy Requires ATP and energy; active process. Does not require energy; passive process.\nDepend\nency\nMarker DNA electrophoresis: Step ladden pattern. DNA electrophoresis: Smear pattern.\nAnnexin V, CD95/Fas. Tunel stain negative.\nTunel stain positive.",
+  "why_others_wrong": {
+   "B": "Necrosis gives a diffuse smear.",
+   "C": "The two give different patterns.",
+   "D": "Apoptosis fits a ladder."
+  },
+  "needs_image": true,
+  "review_note": "Check this item: in the image the DNA ladder is in lane A; lane B looks like a size marker. The answer 'Apoptosis' fits the ladder.",
+  "image_files": [
+   "o-27_1.jpg"
+  ]
+ },
+ {
+  "lesson": 2,
+  "number": 13,
+  "page": 28,
+  "question": "Which of the following are involved in the pathogenesis of pyroptosis?",
+  "options": {
+   "A": "Caspase 8 and FADD",
+   "B": "RIPK3 and MLKL",
+   "C": "Caspase 1 and inflammasome",
+   "D": "Iron and glutathione antioxidants"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Caspase 1 and inflammasome\nExplanation:\n• Caspase 1 and inflammasome are the entities responsible for a form of cell death known as\npyroptosis.\nPyroptosis is a form of apoptosis in which there is release of the fever-inducing cytokine IL-1.\n• Microbial products entering infected cells are recognized by cytoplasmic receptors,\n• activating the multiprotein complex inflammasome.\n• This complex activates caspase 1 which converts the inactive IL-1 to active IL-1, causing\nfever, inflammation and leucocyte recruitment\n• Pyroptosis is the mechanism by which some microbes cause the death of infected cells and\ntrigger local inflammation.\nCaspase 8 and FADD are involved in the extrinsic pathway of apoptosis. (Option A)\nRIPK3 and MLKL are involved in necroptosis. (Option B )\nIron and glutathione antioxidants are involved in ferroptosis. (Option D )",
+  "why_others_wrong": {
+   "A": "Extrinsic apoptosis.",
+   "B": "Necroptosis.",
+   "D": "Relate to ferroptosis."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 14,
+  "page": 28,
+  "question": "Which of the following is true about programmed necrosis?",
+  "options": {
+   "A": "Caspase-independent programmed cell death.",
+   "B": "It is non-inflammatory.",
+   "C": "It is only pathological.",
+   "D": "It helps kill the Herpes simplex virus."
+  },
+  "correct": "A",
+  "explanation": "Correct answer: A) Caspase-independent programmed cell death.\nExplanation:\n• Programmed necrosis is also known as Necroptosis.\n• It is a type of caspase-independent programmed cell death that presents with Inflammation.\n• Necroptosis has features of both necrosis and apoptosis.\nNecroptosis:\nSTEP 1 - TNF comes & binds to TNF receptor on the cell\nSTEP 2 - Due to binding, a trio is formed.\n• RIPK -1 [Receptor interacting Protein kinase]\n• RIPK - 3\n• PROCASPASE 8 (Procaspase 8 is not converted to caspase 8 thus it is different from\napoptosis)\nSTEP 3 - MLKL phosphorylation\n• MLKL leads to rupture of the cell membrane and cell death.\nCauses of Necroptosis-\n• Physiological\n• Growth Plate Formation in the Human Body\n• Pathological\n• Steatohepatitis (fatty liver)\n• Pancreatitis\n• Reperfusion Injury (MI)\n• Parkinson’s disease\nCytomegalovirus has caspase inhibitors.\n• Hence, apoptosis is unable to kill the virus. CMV is killed via Necroptosis, Herpes virus is\nkilled via apoptosis.\n• CMV is killed via Necroptosis,\n• Herpes virus is killed via apoptosis.",
+  "why_others_wrong": {
+   "B": "It is inflammatory.",
+   "C": "It can be physiological too.",
+   "D": "The bank does not accept this; necroptosis is antiviral, but A is the defining feature."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ },
+ {
+  "lesson": 2,
+  "number": 15,
+  "page": 28,
+  "question": "Which type of cell death prevents metastasis?",
+  "options": {
+   "A": "Necroptosis",
+   "B": "Pyroptosis",
+   "C": "Anoikis",
+   "D": "Necrosis"
+  },
+  "correct": "C",
+  "explanation": "Correct answer: C) Anoikis\nExplanation:\n• Anoikis is a type of apoptosis in which the cell undergoes programmed cell death when\ncells detach from the surrounding extracellular matrix (ECM) or neighboring cells.\n• When cancer cells detach from the primary tumor, they are susceptible to anoikis.\n• This process acts as a barrier against the survival and dissemination of these detached\ncancer cells (Me\nCell ageing, Autophagy and Cellular adaptations",
+  "why_others_wrong": {
+   "A": "Inflammatory necrosis, not the detachment-triggered safeguard.",
+   "B": "Infection-related inflammatory death.",
+   "D": "Unregulated death; no specific anti-metastatic role."
+  },
+  "needs_image": false,
+  "review_note": null,
+  "image_files": []
+ }
+]

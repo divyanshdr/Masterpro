@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Radial wrist tendon depression">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Hand & Abducted Thumb -->
+    <path d="M 165 340 L 220 265 L 270 155 C 282 135, 305 142, 300 165 L 278 235 L 340 120 L 385 130 L 355 245 L 445 145 L 478 165 L 430 280 L 420 420 L 165 420 Z" fill="#F6D8C8" stroke="#B78B76" stroke-width="2.5"/>
+    <!-- Tendon borders (EPL & EPB/APL) -->
+    <path d="M 272 185 L 260 365" fill="none" stroke="#F8FAFC" stroke-width="7"/>
+    <path d="M 290 190 L 315 365" fill="none" stroke="#F8FAFC" stroke-width="7"/>
+    <!-- Highlighted triangular hollow -->
+    <polygon points="274,218 265,315 298,308" fill="#F59E0B" fill-opacity="0.7" stroke="#B45309" stroke-width="2.5"/>
+    <!-- Arrow -->
+    <line x1="150" y1="220" x2="268" y2="270" stroke="#DC2626" stroke-width="5" marker-end="url(#arrow)"/>
+  
+</svg>

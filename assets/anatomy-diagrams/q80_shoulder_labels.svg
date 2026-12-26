@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Anterior shoulder osteology labeled A B C D">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Scapula body (C) -->
+    <path d="M 195 165 L 355 155 L 335 375 C 325 395, 300 390, 285 365 L 195 165 Z" fill="#EFE7D6" stroke="#78716C" stroke-width="2.5"/>
+    <!-- Glenoid & Humerus -->
+    <ellipse cx="362" cy="195" rx="14" ry="26" fill="#E7DFCE" stroke="#78716C" stroke-width="2"/>
+    <path d="M 380 185 C 382 152, 435 152, 442 195 L 435 395 L 388 395 Z" fill="#EFE7D6" stroke="#78716C" stroke-width="2.5"/>
+    <!-- Clavicle (A) -->
+    <path d="M 145 128 Q 255 95, 378 122 L 375 144 Q 255 118, 148 150 Z" fill="#F5EFE2" stroke="#78716C" stroke-width="2.5"/>
+    <!-- Acromion (D) -->
+    <path d="M 355 128 L 415 128 L 422 148 L 350 152 Z" fill="#E7DFCE" stroke="#78716C" stroke-width="2.5"/>
+    <!-- Coracoid process (B) -->
+    <path d="M 332 162 Q 360 158, 365 180 Q 345 185, 326 175 Z" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+    <!-- Labels A, B, C, D -->
+    <line x1="230" y1="68" x2="245" y2="115" stroke="#1E293B" stroke-width="2.5"/>
+    <circle cx="225" cy="58" r="18" fill="#1D4ED8"/><text x="225" y="64" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">A</text>
+    <line x1="322" y1="228" x2="345" y2="178" stroke="#1E293B" stroke-width="2.5"/>
+    <circle cx="315" cy="240" r="18" fill="#1D4ED8"/><text x="315" y="246" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">B</text>
+    <circle cx="272" cy="260" r="18" fill="#1D4ED8"/><text x="272" y="266" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">C</text>
+    <line x1="455" y1="95" x2="405" y2="132" stroke="#1E293B" stroke-width="2.5"/>
+    <circle cx="465" cy="85" r="18" fill="#1D4ED8"/><text x="465" y="91" text-anchor="middle" fill="#FFF" font-family="sans-serif" font-weight="bold" font-size="18">D</text>
+  
+</svg>

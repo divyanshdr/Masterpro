@@ -1,0 +1,151 @@
+name: Deploy FMGE Master Prep to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build production SPA
+        run: npx vite build
+
+      - name: Detect GitHub Pages deployment source
+        id: pages-mode
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PAGES_RESP=$(curl -sS -w "\n%{http_code}" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/pages")
+          HTTP_CODE=$(echo "$PAGES_RESP" | tail -n1)
+          BODY=$(echo "$PAGES_RESP" | sed '$d')
+          echo "GET /pages HTTP $HTTP_CODE"
+          BUILD_TYPE=$(echo "$BODY" | node -e "
+            let d = '';
+            process.stdin.on('data', c => d += c);
+            process.stdin.on('end', () => {
+              try { console.log(JSON.parse(d).build_type || 'legacy'); }
+              catch { console.log('legacy'); }
+            });
+          ")
+          echo "build_type=$BUILD_TYPE" >> "$GITHUB_OUTPUT"
+          echo "Detected Pages build_type: $BUILD_TYPE"
+
+      - name: Sync compiled bundle to main root (for main / (root) Pages deployment)
+        if: steps.pages-mode.outputs.build_type != 'workflow'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          # Remove stale tracked compiled files BEFORE copying fresh dist/ outputs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -rf --ignore-unmatch docs || true
+          git rm -f --ignore-unmatch registerSW.js workbox-*.js || true
+
+          rm -rf assets docs workbox-*.js
+          rm -f sw.js manifest.webmanifest 404.html build-version.json registerSW.js .nojekyll \
+            favicon.ico icon.svg apple-touch-icon.png pwa-192x192.png pwa-512x512.png pwa-maskable-512x512.png
+
+          # Copy fresh compiled assets (without source PDFs — dist/assets already strips PDFs)
+          cp -r dist/assets assets
+
+          # Copy PWA manifest, service worker, workbox runtime, build metadata, and crisp v2 icons
+          for f in manifest.webmanifest sw.js build-version.json .nojekyll \
+            favicon.ico icon.svg apple-touch-icon.png pwa-192x192.png pwa-512x512.png pwa-maskable-512x512.png; do
+            if [ -f "dist/$f" ]; then
+              cp "dist/$f" "./$f"
+            fi
+          done
+          for wb in dist/workbox-*.js; do
+            if [ -f "$wb" ]; then
+              cp "$wb" "./$(basename "$wb")"
+            fi
+          done
+
+          # Root 404.html mirrors root index.html so SPA routes on main/(root) boot via build-version.json
+          cp index.html 404.html
+
+          # Align root sw.js precache revision for index.html with root index.html (not dist/index.html)
+          node -e '
+            const fs = require("fs");
+            const crypto = require("crypto");
+            if (fs.existsSync("sw.js") && fs.existsSync("index.html")) {
+              const rev = crypto.createHash("md5").update(fs.readFileSync("index.html")).digest("hex");
+              const sw = fs.readFileSync("sw.js", "utf8");
+              const updated = sw.replace(/(\{url:"index\.html",revision:")[a-f0-9]+("\})/, `$1${rev}$2`);
+              fs.writeFileSync("sw.js", updated, "utf8");
+            }
+          '
+
+          # Stage compiled outputs (force-add past .gitignore) and keep source files untouched
+          git add -fA assets
+          git add -f manifest.webmanifest sw.js build-version.json .nojekyll 404.html \
+            favicon.ico icon.svg apple-touch-icon.png pwa-192x192.png pwa-512x512.png pwa-maskable-512x512.png
+          for wb in workbox-*.js; do
+            if [ -f "$wb" ]; then
+              git add -f "$wb"
+            fi
+          done
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update main root Pages bundle [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Main root Pages bundle already up to date."
+          fi
+
+          # Explicitly trigger branch-based GitHub Pages build (GITHUB_TOKEN pushes suppress auto-trigger)
+          HTTP_STATUS=$(curl -sS -o /tmp/pages-build.json -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds")
+          echo "Triggered GitHub Pages build API: HTTP $HTTP_STATUS"
+          cat /tmp/pages-build.json || true
+
+      - name: Setup Pages (workflow mode)
+        if: steps.pages-mode.outputs.build_type == 'workflow'
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact (workflow mode)
+        if: steps.pages-mode.outputs.build_type == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+      - name: Deploy to GitHub Pages (workflow mode)
+        if: steps.pages-mode.outputs.build_type == 'workflow'
+        id: deployment
+        uses: actions/deploy-pages@v4

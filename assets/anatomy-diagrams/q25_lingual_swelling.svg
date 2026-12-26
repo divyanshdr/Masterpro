@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Embryonic tongue development">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Pharyngeal floor outline -->
+    <path d="M 150 90 C 140 240, 170 385, 320 415 C 470 385, 500 240, 490 90 Z" fill="#FCE7F3" stroke="#9D174D" stroke-width="2.5"/>
+    <!-- Paired lateral lingual swellings (1st arch) -->
+    <ellipse cx="242" cy="175" rx="68" ry="62" fill="#FDA4AF" stroke="#BE123C" stroke-width="2.5"/>
+    <ellipse cx="398" cy="175" rx="68" ry="62" fill="#FDA4AF" stroke="#BE123C" stroke-width="2.5"/>
+    <!-- Midline Tuberculum impar -->
+    <circle cx="320" cy="232" r="30" fill="#FDE047" stroke="#A16207" stroke-width="2"/>
+    <!-- Foramen cecum -->
+    <circle cx="320" cy="272" r="8" fill="#7F1D1D"/>
+    <!-- Hypobranchial eminence (copula) -->
+    <path d="M 245 305 Q 320 278, 395 305 Q 385 375, 320 390 Q 255 375, 245 305 Z" fill="#C4B5FD" stroke="#5B21B6" stroke-width="2"/>
+    <!-- Epiglottic swelling -->
+    <ellipse cx="320" cy="405" rx="45" ry="18" fill="#BAE6FD" stroke="#0369A1" stroke-width="2"/>
+    <!-- Pointer arrows to lateral swellings -->
+    <line x1="125" y1="115" x2="205" y2="155" stroke="#DC2626" stroke-width="4.5" marker-end="url(#arrow)"/>
+    <line x1="515" y1="115" x2="435" y2="155" stroke="#DC2626" stroke-width="4.5" marker-end="url(#arrow)"/>
+  
+</svg>

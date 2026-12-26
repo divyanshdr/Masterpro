@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Anterior triangles of the neck">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#F1EDE4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  
+    <!-- Mandible outline (inferior border) -->
+    <path d="M 140 120 Q 320 215, 500 120 L 500 85 Q 320 175, 140 85 Z" fill="#EFE7D6" stroke="#78716C" stroke-width="2"/>
+    <!-- Hyoid bone -->
+    <path d="M 245 275 Q 320 290, 395 275" fill="none" stroke="#78716C" stroke-width="10" stroke-linecap="round"/>
+    <!-- Shaded midline Submental triangle -->
+    <polygon points="320,165 258,274 382,274" fill="#F59E0B" fill-opacity="0.55" stroke="#B45309" stroke-width="3"/>
+    <!-- Anterior bellies of digastric -->
+    <path d="M 320 165 L 252 275 L 236 268 L 306 162 Z" fill="#D97B6C" stroke="#9B4034" stroke-width="1.5"/>
+    <path d="M 320 165 L 388 275 L 404 268 L 334 162 Z" fill="#D97B6C" stroke="#9B4034" stroke-width="1.5"/>
+    <!-- SCM borders -->
+    <path d="M 155 150 L 270 420 L 300 420 L 185 150 Z" fill="#E2A89C" fill-opacity="0.65" stroke="#9B4034" stroke-width="1.5"/>
+    <path d="M 485 150 L 370 420 L 340 420 L 455 150 Z" fill="#E2A89C" fill-opacity="0.65" stroke="#9B4034" stroke-width="1.5"/>
+    <!-- Pointer arrow -->
+    <line x1="485" y1="225" x2="342" y2="232" stroke="#DC2626" stroke-width="5" marker-end="url(#arrow)"/>
+  
+</svg>
