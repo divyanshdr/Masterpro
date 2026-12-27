@@ -179,7 +179,8 @@
 
           var prodScript = document.createElement('script');
           prodScript.type = 'module';
-          prodScript.src = './assets/main.js' + q;
+          // No query: tab chunks import './main.js', and both must be the same module.
+          prodScript.src = './assets/main.js';
           prodScript.onerror = function () {
             showBootFallback();
           };
