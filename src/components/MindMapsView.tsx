@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Network, Star, X } from 'lucide-react';
 import { biochemistry } from '../data/mindmaps/biochemistry.ts';
 import { biochemistryImagesByPage } from '../data/mindmaps/biochemistryImages.ts';
 
@@ -33,194 +35,285 @@ const KEY = 'mindmap-read';
 const load = (): string[] => {
   try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
 };
-const spot = (i: number) => ({
-  x: 48 + (i % 4) * 88 + ((i * 29) % 23) - 11,
-  y: 44 + Math.floor(i / 4) * 78 + (i % 2) * 22 + ((i * 17) % 13),
-});
-const CSS = `
-.mm{background:radial-gradient(circle at 15% 0,#3b1d6e 0,transparent 45%),radial-gradient(circle at 100% 30%,#06526b 0,transparent 40%),#070818}
-.mm-orb{animation:float 5s ease-in-out infinite}
-.mm-dot{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
-.mm-dot:focus-visible{outline:2px solid #fff;border-radius:50%}
-.mm-flow{stroke-dasharray:3 12;animation:flow 1.6s linear infinite}
-.mm-halo{animation:halo 2s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-6px)}}
-@keyframes pop{from{opacity:0;transform:scale(0)}}
-@keyframes flow{to{stroke-dashoffset:-30}}
-@keyframes halo{50%{opacity:.15}}
-@media (prefers-reduced-motion:reduce){.mm *{animation:none!important}}
-`;
+type Subject = (typeof SUBJECTS)[number];
+type Pic = { page: number; src: string };
+
+const picsFor = (subject: Subject | null, pages: (number | undefined)[]): Pic[] =>
+  Array.from(new Set(pages.filter((p): p is number => p !== undefined)))
+    .sort((a, b) => a - b)
+    .flatMap((page) =>
+      (subject?.imagesByPage?.[page] ?? []).map((src) => ({ page, src: `${import.meta.env.BASE_URL}${src}` })),
+    );
+
+// Consecutive points that share a parent form one branch of the map.
+const branches = (dots: Dot[]) =>
+  dots.reduce<{ name: string; dots: Dot[] }[]>((out, d) => {
+    const last = out[out.length - 1];
+    if (last?.name === d.group) last.dots.push(d);
+    else out.push({ name: d.group, dots: [d] });
+    return out;
+  }, []);
+
+const CARD = 'glass-card rounded-2xl';
+const MUTED = 'text-slate-500 dark:text-slate-400';
+
+const Progress: React.FC<{ done: number; total: number }> = ({ done, total }) => (
+  <span className="mt-2 flex items-center gap-2">
+    <span className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+      <span
+        className="block h-full rounded-full bg-gradient-to-r from-[#1D4ED8] to-sky-500 transition-all duration-500"
+        style={{ width: `${total ? (done / total) * 100 : 0}%` }}
+      />
+    </span>
+    <span className={`text-[11px] font-semibold tabular-nums ${MUTED}`}>{done}/{total}</span>
+  </span>
+);
+
+const Thumb: React.FC<{ pic: Pic; onOpen: () => void }> = ({ pic, onOpen }) => {
+  const [failed, setFailed] = useState(false);
+  return (
+    <button
+      type="button"
+      // A failed thumbnail retries on tap.
+      onClick={() => (failed ? setFailed(false) : onOpen())}
+      className={`${CARD} p-1.5 text-left`}
+    >
+      <span className="flex aspect-[4/3] items-center justify-center rounded-xl bg-white overflow-hidden">
+        {failed ? (
+          <span className="text-xs text-slate-500 text-center px-2">Image didn’t load. Tap to retry.</span>
+        ) : (
+          <img
+            src={pic.src}
+            alt={`Diagram from page ${pic.page}`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+            className="w-full h-full object-contain"
+          />
+        )}
+      </span>
+      <span className={`block px-1 pt-1 text-[11px] font-semibold ${MUTED}`}>Page {pic.page}</span>
+    </button>
+  );
+};
+
+// Rendered in <body> so it sits above the app header and bottom navigation.
+const Viewer: React.FC<{ pics: Pic[]; start: number; onClose: () => void }> = ({ pics, start, onClose }) => {
+  const [i, setI] = useState(start);
+  const [zoomed, setZoomed] = useState(false);
+  const go = (step: number) => {
+    setZoomed(false);
+    setI((n) => (n + step + pics.length) % pics.length);
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    };
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, []);
+  const btn = 'min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full bg-white/15 text-white';
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label="Diagram viewer" className="fixed inset-0 z-[100] flex flex-col bg-slate-950/95 pt-safe pb-safe">
+      <div className="flex items-center justify-between gap-3 px-3 py-2 text-sm text-white">
+        <span>Page {pics[i].page} · {i + 1} of {pics.length}</span>
+        <button type="button" autoFocus onClick={onClose} aria-label="Close" className={btn}><X className="w-5 h-5" /></button>
+      </div>
+      <div className="flex-1 min-h-0 overflow-auto flex p-2">
+        <img
+          src={pics[i].src}
+          alt={`Diagram from page ${pics[i].page}`}
+          onClick={() => setZoomed(!zoomed)}
+          className={`m-auto rounded-lg bg-white ${zoomed ? 'w-[250%] max-w-none cursor-zoom-out' : 'max-w-full max-h-full object-contain cursor-zoom-in'}`}
+        />
+      </div>
+      <div className="flex items-center justify-center gap-4 py-2 text-xs text-white/70">
+        {pics.length > 1 && <button type="button" onClick={() => go(-1)} aria-label="Previous diagram" className={btn}><ChevronLeft className="w-5 h-5" /></button>}
+        <span>Tap image to {zoomed ? 'fit' : 'zoom'}</span>
+        {pics.length > 1 && <button type="button" onClick={() => go(1)} aria-label="Next diagram" className={btn}><ChevronRight className="w-5 h-5" /></button>}
+      </div>
+    </div>,
+    document.body,
+  );
+};
 
 export const MindMapsView: React.FC = () => {
-  const [subject, setSubject] = useState<(typeof SUBJECTS)[number] | null>(null);
+  const [subject, setSubject] = useState<Subject | null>(null);
   const [topic, setTopic] = useState<Topic | null>(null);
-  const [at, setAt] = useState<number | null>(null);
-  const [list, setList] = useState(false);
-  const [zoomSrc, setZoomSrc] = useState<string | null>(null);
+  const [tab, setTab] = useState<'map' | 'diagrams'>('map');
+  const [shown, setShown] = useState<string[]>([]);
+  const [viewer, setViewer] = useState<{ pics: Pic[]; start: number } | null>(null);
   const [read, setRead] = useState<string[]>(load);
+  const top = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    top.current?.scrollIntoView({ block: 'start' });
+  }, [subject, topic]);
 
   const save = (next: string[]) => {
     setRead(next);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* blocked */ }
   };
-  const openDot = (i: number) => {
-    setAt(i);
-    const id = topic!.dots[i].id;
+  const toggleRead = (id: string) => save(read.includes(id) ? read.filter((x) => x !== id) : [...read, id]);
+  const reveal = (id: string) => {
+    setShown([...shown, id]);
     if (!read.includes(id)) save([...read, id]);
   };
   const count = (dots: Dot[]) => dots.filter((d) => read.includes(d.id)).length;
-  const back = () => { setAt(null); setZoomSrc(null); if (topic) setTopic(null); else setSubject(null); };
+  const back = () => {
+    setTab('map');
+    setShown([]);
+    if (topic) setTopic(null);
+    else setSubject(null);
+  };
 
-  const bar = (dots: Dot[]) => (
-    <span className="block mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
-      <span className="block h-full bg-emerald-400 transition-all duration-500" style={{ width: `${(count(dots) / dots.length) * 100}%` }} />
-    </span>
-  );
-  const dot = at !== null && topic ? topic.dots[at] : null;
-  const points = topic?.dots.map((_, i) => spot(i)) ?? [];
-
-  const topicImages = useMemo(() => {
-    if (!topic || !subject?.imagesByPage) return [];
-    const pages = Array.from(new Set(topic.dots.map((d) => d.page).filter((p): p is number => typeof p === 'number'))).sort((a, b) => a - b);
-    const imgs: { page: number; src: string }[] = [];
-    for (const p of pages) {
-      for (const src of subject.imagesByPage[p] ?? []) {
-        imgs.push({ page: p, src });
-      }
-    }
-    return imgs;
-  }, [topic, subject]);
-
-  const dotImages = useMemo(() => {
-    if (!dot?.page || !subject?.imagesByPage) return [];
-    return subject.imagesByPage[dot.page] ?? [];
-  }, [dot, subject]);
+  const pics = topic ? picsFor(subject, topic.dots.map((d) => d.page)) : [];
+  const ready = SUBJECTS.filter((s) => s.chapters);
+  const soon = SUBJECTS.filter((s) => !s.chapters);
 
   return (
-    <section className="mm min-h-screen max-w-2xl mx-auto px-4 pt-4 pb-72 text-white md:rounded-3xl">
-      <style>{CSS}</style>
-      {subject && (
-        <button onClick={back} className="min-h-[44px] pr-4 text-cyan-300 font-semibold">Back</button>
-      )}
-      <h1 className="text-2xl font-bold !text-white">{topic?.name ?? subject?.name ?? 'Choose a subject'}</h1>
+    <section ref={top} className="scroll-mt-24 max-w-3xl mx-auto space-y-4 animate-card-enter">
+      <header className="glass-panel rounded-2xl p-4 sm:p-6">
+        {subject && (
+          <button type="button" onClick={back} className="min-h-[44px] -mt-2 pr-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] dark:text-sky-400">
+            <ArrowLeft className="w-4 h-4" /> {topic ? subject.name : 'All subjects'}
+          </button>
+        )}
+        <h1 className="font-display text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">
+          {topic?.name ?? subject?.name ?? 'Mind Maps'}
+        </h1>
+        {topic ? (
+          <Progress done={count(topic.dots)} total={topic.dots.length} />
+        ) : subject?.chapters ? (
+          <Progress done={count(subject.chapters.flatMap((c) => c.topics.flatMap((t) => t.dots)))} total={subject.chapters.flatMap((c) => c.topics.flatMap((t) => t.dots)).length} />
+        ) : (
+          <p className={`mt-1 text-sm ${MUTED}`}>High-yield revision maps with diagrams.</p>
+        )}
+      </header>
 
       {!subject && (
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          {SUBJECTS.map((s, i) => (
-            <button key={s.name} disabled={!s.chapters} onClick={() => setSubject(s)}
-              style={{ animationDelay: `${-i * 0.6}s` }}
-              className={`mm-orb min-h-[104px] rounded-3xl border p-3 text-left font-bold ${s.chapters ? 'border-cyan-300 bg-gradient-to-br from-violet-600 to-cyan-600 shadow-[0_0_30px_-6px_#22d3ee]' : 'border-white/10 bg-white/5 text-slate-400'}`}>
-              {s.name}
-              {s.chapters ? bar(s.chapters.flatMap((c) => c.topics.flatMap((t) => t.dots))) : <span className="block text-xs font-normal">Coming soon</span>}
-            </button>
-          ))}
-        </div>
+        <>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {ready.map((s) => {
+              const dots = s.chapters!.flatMap((c) => c.topics.flatMap((t) => t.dots));
+              return (
+                <button key={s.name} type="button" onClick={() => setSubject(s)} className={`${CARD} p-4 text-left hover:border-blue-500`}>
+                  <span className="flex items-center gap-3">
+                    <span className="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-[#1E3A8A] to-[#1D4ED8] text-white inline-flex items-center justify-center"><Network className="w-5 h-5" /></span>
+                    <span className="font-display font-bold text-stone-900 dark:text-white">{s.name}</span>
+                    <ChevronRight className={`ml-auto w-5 h-5 ${MUTED}`} />
+                  </span>
+                  <Progress done={count(dots)} total={dots.length} />
+                </button>
+              );
+            })}
+          </div>
+          <div className={`${CARD} p-4`}>
+            <p className={`text-xs font-semibold ${MUTED}`}>Coming soon</p>
+            <p className="mt-2 flex flex-wrap gap-2">
+              {soon.map((s) => (
+                <span key={s.name} className="glass-inset rounded-lg px-2.5 py-1 text-xs text-slate-600 dark:text-slate-400">{s.name}</span>
+              ))}
+            </p>
+          </div>
+        </>
       )}
 
-      {subject?.chapters && !topic && subject.chapters.map((c) => (
-        <div key={c.name} className="mt-5">
-          <h2 className="font-bold !text-violet-300">{c.name}</h2>
-          {c.topics.map((t) => (
-            <button key={t.id} onClick={() => { setTopic(t); window.scrollTo(0, 0); }}
-              className="mt-2 w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-left active:scale-[.98] transition-transform">
-              <span className="flex justify-between gap-3 text-sm font-semibold">
-                <span>{t.name}</span><span className="text-cyan-300 tabular-nums">{count(t.dots)}/{t.dots.length}</span>
-              </span>
-              {bar(t.dots)}
-            </button>
-          ))}
+      {!topic && subject?.chapters?.map((c) => (
+        <div key={c.name}>
+          <h2 className="mb-2 font-display font-bold text-stone-900 dark:text-white">{c.name}</h2>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {c.topics.map((t) => (
+              <button key={t.id} type="button" onClick={() => setTopic(t)} className={`${CARD} min-h-[44px] p-3 text-left hover:border-blue-500`}>
+                <span className="block text-sm font-semibold text-stone-800 dark:text-stone-100">{t.name}</span>
+                <Progress done={count(t.dots)} total={t.dots.length} />
+              </button>
+            ))}
+          </div>
         </div>
       ))}
 
       {topic && (
         <>
-          <div className="flex items-center justify-between gap-3 text-sm">
-            <span aria-live="polite">{count(topic.dots) === topic.dots.length ? 'Topic complete ✓' : `${count(topic.dots)} of ${topic.dots.length} read`}</span>
-            <button onClick={() => setList(!list)} className="min-h-[44px] px-4 rounded-full border border-cyan-400 text-cyan-200">
-              {list ? 'Show mesh' : 'Show as list'}
-            </button>
-          </div>
-          {bar(topic.dots)}
-
-          {topicImages.length > 0 && (
-            <div className="mt-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-cyan-300 mb-2">
-                Diagrams &amp; Clinical Images ({topicImages.length})
-              </p>
-              <div className="flex gap-3 overflow-x-auto pb-2 snap-x">
-                {topicImages.map(({ page, src }) => (
-                  <button key={src} onClick={() => setZoomSrc(src)}
-                    className="snap-start shrink-0 w-44 rounded-2xl border border-white/15 bg-white p-1.5 text-left overflow-hidden hover:border-cyan-300 transition-colors">
-                    <img src={src} alt={`Diagram from page ${page}`} loading="lazy" className="w-full h-28 object-contain rounded-xl bg-white" />
-                    <span className="block text-[10px] font-semibold text-slate-700 mt-1 px-1">Page {page}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {list ? topic.dots.map((d, i) => (
-            <button key={d.id} onClick={() => openDot(i)}
-              className={`mt-2 w-full whitespace-pre-line rounded-2xl border p-3 text-left text-sm ${read.includes(d.id) ? 'border-emerald-400 bg-emerald-400/10' : 'border-white/10 bg-white/5'}`}>
-              {d.key && <span className="text-amber-300">★ </span>}{d.text}
-            </button>
-          )) : (
-            <svg viewBox={`0 0 360 ${Math.ceil(points.length / 4) * 78 + 50}`} className="mt-3 w-full">
-              {points.flatMap((p, i) => [i + 1, i + 4, i + (i % 2 ? 3 : 5)].map((j) => {
-                const q = points[j];
-                if (!q || Math.abs(q.x - p.x) > 130) return null;
-                const lit = read.includes(topic.dots[i].id) && read.includes(topic.dots[j].id);
-                return <line key={`${i}-${j}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={lit ? '#34d399' : '#6d6fd8'} strokeOpacity={lit ? 0.9 : 0.35} strokeWidth={lit ? 2 : 1} className={lit ? 'mm-flow' : undefined} />;
-              }))}
-              {topic.dots.map((d, i) => {
-                const { x, y } = points[i];
-                const done = read.includes(d.id);
-                const c = done ? '#34d399' : d.key ? '#fbbf24' : '#22d3ee';
-                return (
-                  <g key={d.id} role="button" tabIndex={0} aria-label={`${d.title}${done ? ', read' : ''}`} onClick={() => openDot(i)}
-                    onKeyDown={(e) => e.key === 'Enter' && openDot(i)} className="mm-dot" style={{ animationDelay: `${Math.min(i, 24) * 30}ms` }}>
-                    <circle cx={x} cy={y} r={26} fill={c} opacity={0.18} className={at === i ? 'mm-halo' : undefined} />
-                    <circle cx={x} cy={y} r={at === i ? 17 : 13} fill={done ? c : '#10122e'} stroke={c} strokeWidth={2.5} />
-                    <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={done ? '#052e1f' : '#fff'}>{done ? '✓' : i + 1}</text>
-                    <text x={x} y={y + 30} textAnchor="middle" fontSize={9} fill="#c7d2fe">{d.title.length > 16 ? `${d.title.slice(0, 15)}…` : d.title}</text>
-                  </g>
-                );
-              })}
-            </svg>
-          )}
-        </>
-      )}
-
-      {dot && !list && (
-        <div className="fixed left-3 right-3 bottom-20 md:bottom-4 md:max-w-xl md:mx-auto z-30 rounded-3xl border border-cyan-300 bg-[#10122e] p-4 shadow-[0_0_40px_-8px_#22d3ee]">
-          <p className="text-xs text-violet-300">{dot.group}{dot.key ? ' ★ asked in exams' : ''}{dot.page ? ` · p.${dot.page}` : ''}</p>
-          <p className="mt-1 max-h-[26vh] overflow-auto whitespace-pre-line">{dot.text}</p>
-          {dotImages.length > 0 && (
-            <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
-              {dotImages.map((src) => (
-                <button key={src} onClick={() => setZoomSrc(src)} className="shrink-0 rounded-xl border border-white/15 bg-white p-1">
-                  <img src={src} alt={`Page ${dot.page} diagram`} className="h-20 w-auto object-contain rounded-lg" />
+          {pics.length > 0 && (
+            <div className="glass-tray rounded-xl p-1 grid grid-cols-2 gap-1">
+              {(['map', 'diagrams'] as const).map((t) => (
+                <button key={t} type="button" onClick={() => setTab(t)} aria-pressed={tab === t}
+                  className={`min-h-[40px] rounded-lg text-sm font-semibold ${tab === t ? 'bg-white dark:bg-[#161B22] text-[#1D4ED8] dark:text-sky-400 shadow-sm' : MUTED}`}>
+                  {t === 'map' ? 'Mind map' : `Diagrams (${pics.length})`}
                 </button>
               ))}
             </div>
           )}
-          <div className="mt-3 flex gap-2">
-            <button onClick={() => { save(read.filter((x) => x !== dot.id)); setAt(null); }} className="min-h-[44px] flex-1 rounded-xl border border-white/20">Revise later</button>
-            <button onClick={() => (at! + 1 < topic!.dots.length ? openDot(at! + 1) : setAt(null))} className="min-h-[44px] flex-1 rounded-xl bg-emerald-400 text-slate-900 font-bold">
-              {at! + 1 < topic!.dots.length ? 'Next' : 'Finish'}
-            </button>
-          </div>
-        </div>
+
+          {tab === 'diagrams' ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {pics.map((p, i) => <Thumb key={p.src} pic={p} onOpen={() => setViewer({ pics, start: i })} />)}
+            </div>
+          ) : (
+            <div>
+              <div className="inline-block rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#1D4ED8] px-4 py-2.5 text-sm font-bold text-white">{topic.name}</div>
+              <ul className="ml-3 border-l-2 border-blue-300 dark:border-blue-800">
+                {branches(topic.dots).map((b) => {
+                  const branchPics = picsFor(subject, b.dots.map((d) => d.page));
+                  return (
+                    <li key={b.dots[0].id} className="relative pt-4 pl-4 before:absolute before:left-0 before:top-8 before:w-4 before:border-t-2 before:border-blue-300 dark:before:border-blue-800">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="rounded-xl border border-blue-300 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/50 px-3 py-1.5 text-sm font-bold text-[#1E3A8A] dark:text-sky-300">{b.name}</h3>
+                        {branchPics.length > 0 && (
+                          <button type="button" onClick={() => setViewer({ pics: branchPics, start: 0 })} className="min-h-[36px] px-2 text-xs font-semibold text-[#1D4ED8] dark:text-sky-400 underline">
+                            View diagrams ({branchPics.length})
+                          </button>
+                        )}
+                      </div>
+                      <ul className="mt-2 ml-2 space-y-2">
+                        {b.dots.map((d) => {
+                          const done = read.includes(d.id);
+                          const hidden = d.title.trim().endsWith('?') && !shown.includes(d.id);
+                          return (
+                            <li key={d.id} className={`${CARD} flex items-start gap-1 p-1.5`}>
+                              <button type="button" onClick={() => toggleRead(d.id)} aria-pressed={done} aria-label={done ? 'Mark unread' : 'Mark read'}
+                                className="shrink-0 w-10 h-10 inline-flex items-center justify-center">
+                                <span className={`w-5 h-5 rounded-full border-2 inline-flex items-center justify-center ${done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
+                                  {done && <Check className="w-3 h-3" strokeWidth={3} />}
+                                </span>
+                              </button>
+                              <div className="min-w-0 flex-1 py-2 pr-2 text-sm leading-relaxed text-stone-800 dark:text-stone-200 break-words">
+                                {d.key && <Star role="img" aria-label="Asked in exams" className="inline w-3.5 h-3.5 mr-1 -mt-0.5 fill-amber-400 text-amber-500" />}
+                                {d.title.trim().endsWith('?') ? (
+                                  <>
+                                    <span className="font-semibold">{d.title}</span>
+                                    {hidden ? (
+                                      <button type="button" onClick={() => reveal(d.id)} className="block min-h-[36px] text-xs font-semibold text-[#1D4ED8] dark:text-sky-400">Show answer</button>
+                                    ) : (
+                                      <p className="mt-1 whitespace-pre-line">{d.text}</p>
+                                    )}
+                                  </>
+                                ) : (
+                                  <span className="whitespace-pre-line">{d.text}</span>
+                                )}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </>
       )}
 
-      {zoomSrc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setZoomSrc(null)}>
-          <div className="relative max-w-4xl w-full max-h-[90vh] bg-white rounded-2xl p-2 overflow-auto" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setZoomSrc(null)} className="absolute top-2 right-2 min-h-[36px] min-w-[36px] rounded-full bg-slate-900 text-white font-bold text-sm">✕</button>
-            <img src={zoomSrc} alt="Full diagram preview" className="w-full h-auto object-contain rounded-xl" />
-          </div>
-        </div>
-      )}
+      {viewer && <Viewer {...viewer} onClose={() => setViewer(null)} />}
     </section>
   );
 };

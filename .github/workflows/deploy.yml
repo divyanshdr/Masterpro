@@ -74,12 +74,13 @@ jobs:
           git rm -rf --ignore-unmatch docs || true
           git rm -f --ignore-unmatch registerSW.js workbox-*.js || true
 
-          rm -rf assets docs workbox-*.js
+          rm -rf assets mindmaps docs workbox-*.js
           rm -f sw.js manifest.webmanifest 404.html build-version.json registerSW.js .nojekyll \
             favicon.ico icon.svg apple-touch-icon.png pwa-192x192.png pwa-512x512.png pwa-maskable-512x512.png
 
           # Copy fresh compiled assets (without source PDFs — dist/assets already strips PDFs)
           cp -r dist/assets assets
+          cp -r dist/mindmaps mindmaps
 
           # Copy PWA manifest, service worker, workbox runtime, build metadata, and crisp v2 icons
           for f in manifest.webmanifest sw.js build-version.json .nojekyll \
@@ -110,7 +111,7 @@ jobs:
           '
 
           # Stage compiled outputs (force-add past .gitignore) and keep source files untouched
-          git add -fA assets
+          git add -fA assets mindmaps
           git add -f manifest.webmanifest sw.js build-version.json .nojekyll 404.html \
             favicon.ico icon.svg apple-touch-icon.png pwa-192x192.png pwa-512x512.png pwa-maskable-512x512.png
           for wb in workbox-*.js; do

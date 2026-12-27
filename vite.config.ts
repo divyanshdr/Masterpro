@@ -61,6 +61,8 @@ export default defineConfig(() => {
             'assets/anatomy-diagrams/**',
             'assets/staticFallbackBank-*.js',
             'assets/favicon.ico',
+            // Cached on first view (runtimeCaching); precaching them blocks app updates
+            'mindmaps/**',
           ],
           manifestTransforms: [
             async (manifestEntries) => {
