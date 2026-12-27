@@ -219,6 +219,7 @@ export default defineConfig(() => {
 
           const stampBundleUrls = (html: string): string =>
             html
+              .replace(/\.\/assets\/main\.js(?:\?v=[a-f0-9]+)?/g, `./assets/main.js?v=${buildVer}`)
               .replace(/\.\/assets\/main\.css(?:\?v=[a-f0-9]+)?/g, `./assets/main.css?v=${buildVer}`);
 
           if (fs.existsSync(distIndex)) {
