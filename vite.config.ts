@@ -61,8 +61,6 @@ export default defineConfig(() => {
             'assets/anatomy-diagrams/**',
             'assets/staticFallbackBank-*.js',
             'assets/favicon.ico',
-            // Cached on first view (runtimeCaching); precaching them blocks app updates
-            'mindmaps/**',
           ],
           manifestTransforms: [
             async (manifestEntries) => {
@@ -219,6 +217,7 @@ export default defineConfig(() => {
 
           const stampBundleUrls = (html: string): string =>
             html
+              .replace(/\.\/assets\/main\.js(?:\?v=[a-f0-9]+)?/g, `./assets/main.js?v=${buildVer}`)
               .replace(/\.\/assets\/main\.css(?:\?v=[a-f0-9]+)?/g, `./assets/main.css?v=${buildVer}`);
 
           if (fs.existsSync(distIndex)) {

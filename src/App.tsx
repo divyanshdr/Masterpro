@@ -3,7 +3,6 @@ import {
   Activity,
   AlertCircle,
   Bookmark,
-  Network,
   FilePlus,
   ClipboardCheck,
   Download,
@@ -79,9 +78,6 @@ function lazyWithRetry<T extends ComponentType<any>>(
 
 const McqPracticeView = lazyWithRetry(() =>
   import('./components/McqPracticeView.tsx').then((m) => ({ default: m.McqPracticeView })),
-);
-const MindMapsView = lazyWithRetry(() =>
-  import('./components/MindMapsView.tsx').then((m) => ({ default: m.MindMapsView })),
 );
 const BookmarksView = lazyWithRetry(() =>
   import('./components/BookmarksView.tsx').then((m) => ({ default: m.BookmarksView })),
@@ -160,8 +156,7 @@ type ActiveView =
   | 'practice'
   | 'bookmarks'
   | 'custom'
-  | 'settings'
-  | 'mindmaps';
+  | 'settings';
 type OriginView = 'subjects' | 'readiness' | 'mock-test' | 'bookmarks' | 'custom';
 
 interface PracticeSession {
@@ -1694,13 +1689,6 @@ export default function App() {
                   onClick: () => requestNavigation('mock-test'),
                 },
                 {
-                  id: 'mindmaps',
-                  label: 'Mind Maps',
-                  active: activeView === 'mindmaps',
-                  isLadder: false,
-                  onClick: () => requestNavigation('mindmaps'),
-                },
-                {
                   id: 'bookmarks',
                   label: 'Bookmarks',
                   active:
@@ -2266,8 +2254,6 @@ export default function App() {
             onApplyMcqUpdate={() => void handleApplyMcqUpdate()}
             onReplayIntro={replayIntro}
           />
-        ) : activeView === 'mindmaps' ? (
-          <MindMapsView />
         ) : activeView === 'bookmarks' ? (
           <BookmarksView
             bookmarkedQuestions={bookmarkedQuestions}
@@ -2460,14 +2446,13 @@ export default function App() {
           aria-label="Primary mobile navigation"
           className="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-bar border-t pb-safe"
         >
-          <div className="grid grid-cols-7 h-16 items-stretch">
+          <div className="grid grid-cols-6 h-16 items-stretch">
             {(
               [
                 { id: 'subjects', label: 'Subjects', Icon: LayoutGrid },
                 { id: 'ladder', label: 'Ladder', Icon: Layers },
                 { id: 'readiness', label: 'Readiness', Icon: Activity },
                 { id: 'mock-test', label: 'Mock', Icon: ClipboardCheck },
-                { id: 'mindmaps', label: 'Maps', Icon: Network },
                 { id: 'bookmarks', label: 'Saved', Icon: Bookmark },
                 { id: 'custom', label: 'Custom', Icon: FilePlus },
               ] as const

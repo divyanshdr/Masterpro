@@ -6,6 +6,7 @@ import {
   getModuleQuestions,
   parseCustomModules,
 } from '../services/customModules.ts';
+import { readPack } from '../services/assetPack.ts';
 import { McqQuestion } from '../types/fmge.ts';
 
 interface Props {
@@ -38,10 +39,10 @@ export default function CustomModulesView({ modules, onSave, onDelete, onPractic
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const importSources = async (sources: Array<{ name: string; text: string }>) => {
+  const importSources = async (sources: Array<{ name: string; text: string }>, packProblems: string[] = []) => {
     setBusy(true);
     setStatus('');
-    const found: string[] = [];
+    const found: string[] = [...packProblems];
     const current = new Map(modules.map((m) => [m.id, m]));
     const changed = new Map<string, CustomModule>();
     let added = 0;
@@ -88,21 +89,28 @@ export default function CustomModulesView({ modules, onSave, onDelete, onPractic
 
       <section className={`${card} space-y-3`}>
         <label className="block text-sm font-semibold">
-          Upload JSON files
+          Upload a pack (.zip), or JSON files with their images
           <input
             type="file"
-            accept=".json,application/json"
+            accept=".zip,.json,application/json,image/*"
             multiple
             disabled={busy}
             className="mt-2 block w-full text-sm"
             onChange={async (e) => {
               const input = e.target;
               const files = Array.from(input.files ?? []);
-              const sources = await Promise.all(
-                files.map(async (f) => ({ name: f.name.replace(/\.json$/i, ''), text: await f.text() })),
-              );
               input.value = '';
-              if (sources.length > 0) await importSources(sources);
+              if (files.length === 0) return;
+              setBusy(true);
+              setStatus('Reading files...');
+              try {
+                const pack = await readPack(files);
+                await importSources(pack.sources, pack.problems);
+                if (pack.images) setStatus((s) => `${s} ${pack.images} images attached.`);
+              } catch (err) {
+                setStatus(`Could not read the files. ${(err as Error).message}`);
+                setBusy(false);
+              }
             }}
           />
         </label>

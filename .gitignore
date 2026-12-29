@@ -3,7 +3,6 @@ build/
 dist/
 /docs/
 /assets/
-/mindmaps/
 /sw.js
 /workbox-*.js
 /registerSW.js

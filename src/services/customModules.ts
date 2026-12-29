@@ -108,7 +108,8 @@ function toQuestion(module: CustomModule, id: string, item: Raw): McqQuestion | 
   const rawDifficulty = text(item.difficulty).toLowerCase();
   const difficulty: QuestionDifficulty =
     rawDifficulty === 'easy' ? 'Easy' : rawDifficulty === 'hard' ? 'Hard' : 'Medium';
-  const imageUrl = text(item.imageUrl ?? item.image_url ?? item.image) || undefined;
+  const imageList = [item.imageUrls ?? item.images ?? []].flat().map(text).filter(Boolean);
+  const imageUrl = imageList[0] || text(item.imageUrl ?? item.image_url ?? item.image) || undefined;
 
   return {
     id,
@@ -126,6 +127,7 @@ function toQuestion(module: CustomModule, id: string, item: Raw): McqQuestion | 
     topic: text(item.topic) || module.moduleName || module.subjectName,
     difficulty,
     imageUrl,
+    imageUrls: imageList.length > 1 ? imageList : undefined,
     hasImage: Boolean(imageUrl),
   };
 }
