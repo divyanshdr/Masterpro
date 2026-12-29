@@ -1,1 +1,0 @@
-import{t}from"./createLucideIcon-Dtkw8PUX.js";var e=t(`arrow-left`,[[`path`,{d:`m12 19-7-7 7-7`,key:`1l729n`}],[`path`,{d:`M19 12H5`,key:`x3x0zl`}]]),n=t(`chevron-right`,[[`path`,{d:`m9 18 6-6-6-6`,key:`mthhwq`}]]);export{e as n,n as t};

@@ -1,1 +1,0 @@
-import{t}from"./createLucideIcon-Dtkw8PUX.js";var e=t(`chevron-left`,[[`path`,{d:`m15 18-6-6 6-6`,key:`1wnfg3`}]]);export{e as t};
